@@ -1,0 +1,81 @@
+{
+  "name": "CTI — Qilin_Agenda_Russia",
+  "versions": {
+    "attack": "14",
+    "navigator": "4.9",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "TTPs detectadas en incidente atribuido a Qilin_Agenda_Russia (confianza 46%). Malware: Qilin/Agenda (Go-based). Sector objetivo: Financiero / Seguros. País: España. Generado automáticamente por Motor de Ciberinteligencia TFM.",
+  "filters": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ]
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1190",
+      "score": 100,
+      "color": "#d97706",
+      "comment": "Detectada en incidente atribuido a Qilin_Agenda_Russia (confianza 46%). Sector: Financiero / Seguros. País: España.",
+      "enabled": true,
+      "metadata": [],
+      "links": [
+        {
+          "label": "MITRE ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1190/"
+        }
+      ],
+      "showSubtechniques": false,
+      "tactic": "initial-access"
+    },
+    {
+      "techniqueID": "T1490",
+      "score": 100,
+      "color": "#d97706",
+      "comment": "Detectada en incidente atribuido a Qilin_Agenda_Russia (confianza 46%). Sector: Financiero / Seguros. País: España.",
+      "enabled": true,
+      "metadata": [],
+      "links": [
+        {
+          "label": "MITRE ATT&CK",
+          "url": "https://attack.mitre.org/techniques/T1490/"
+        }
+      ],
+      "showSubtechniques": false,
+      "tactic": "impact"
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ffffff",
+      "#d97706"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "TTPs detectadas — Qilin_Agenda_Russia",
+      "color": "#d97706"
+    }
+  ],
+  "metadata": [],
+  "links": [],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#0b1526",
+  "selectTechniquesAcrossTactics": false,
+  "selectSubtechniquesWithParent": false
+}

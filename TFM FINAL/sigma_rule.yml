@@ -1,0 +1,26 @@
+id: 8fec78c4-2ac6-66d6-ab39-69ec62706db0
+title: Detección de Actividad Qilin_Agenda_Russia
+status: experimental
+description: Detecta actividad relacionada con el actor de amenazas Qilin_Agenda_Russia utilizando IoCs verificados.
+author: Experto en Detección de Amenazas
+date: 2026-07-04
+logsource:
+  category: web
+  product: any
+detection:
+  selection:
+    c-ip: 185.220.101.47
+    cs-host: akira-decryptor.onion.ws
+    cs-method: GET
+    cs-uri-stem: /remote/logincheck
+    cs-user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) CobaltStrike-Beacon/4.9
+  condition: selection
+level: critical
+tags:
+  - attack.T1190
+  - attack.T1490
+  - attack.impact
+  - malware.Qilin
+  - malware.Agenda
+  - actor.Qilin_Agenda_Russia
+  - c2.CobaltStrike

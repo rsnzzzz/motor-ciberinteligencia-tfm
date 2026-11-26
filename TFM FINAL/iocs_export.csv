@@ -1,0 +1,9 @@
+﻿tipo_ioc,valor,actor_amenaza,familia_malware,confianza_pct,nivel_confianza,tlp_nivel,fase_kill_chain,ttps_mitre,fecha_informe,fuente,notas
+IP,185.220.101.47,Qilin_Agenda_Russia,Qilin/Agenda (Go-based),46,Posible,GREEN,Delivery,T1190; T1490 (Inhibit System Recovery),2026-07-04,Motor CTI TFM,C2 / Origen
+IP,194.165.16.11,Qilin_Agenda_Russia,Qilin/Agenda (Go-based),46,Posible,GREEN,Delivery,T1190; T1490 (Inhibit System Recovery),2026-07-04,Motor CTI TFM,C2 / Origen
+Dominio,akira-decryptor.onion.ws,Qilin_Agenda_Russia,Qilin/Agenda (Go-based),46,Posible,GREEN,Delivery,T1190; T1490 (Inhibit System Recovery),2026-07-04,Motor CTI TFM,C2 / Exfiltración
+Dominio-PDNS,akira-support.top,Qilin_Agenda_Russia,Qilin/Agenda (Go-based),46,Posible,GREEN,Delivery,T1190; T1490 (Inhibit System Recovery),2026-07-04,Motor CTI TFM,Passive DNS
+Dominio-PDNS,cisco-vpn-patch.net,Qilin_Agenda_Russia,Qilin/Agenda (Go-based),46,Posible,GREEN,Delivery,T1190; T1490 (Inhibit System Recovery),2026-07-04,Motor CTI TFM,Passive DNS
+Hash-SHA256,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,Qilin_Agenda_Russia,Qilin/Agenda (Go-based),46,Posible,GREEN,Delivery,T1190; T1490 (Inhibit System Recovery),2026-07-04,Motor CTI TFM,Payload / Artefacto
+Hash-MD5,d41d8cd98f00b204e9800998ecf8427e,Qilin_Agenda_Russia,Qilin/Agenda (Go-based),46,Posible,GREEN,Delivery,T1190; T1490 (Inhibit System Recovery),2026-07-04,Motor CTI TFM,Payload / Artefacto
+User-Agent,Mozilla/5.0 (Windows NT 10.0; Win64; x64) CobaltStrike-Beacon/4.9,Qilin_Agenda_Russia,Qilin/Agenda (Go-based),46,Posible,GREEN,Delivery,T1190; T1490 (Inhibit System Recovery),2026-07-04,Motor CTI TFM,Herramienta / Beacon

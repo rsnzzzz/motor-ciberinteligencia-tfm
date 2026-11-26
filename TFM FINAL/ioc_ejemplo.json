@@ -1,0 +1,25 @@
+{
+  "ip_origen": "185.220.101.47",
+  "metodo_http": "POST",
+  "ruta_y_payload": "/remote/logincheck",
+  "codigo_http": 401,
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) CobaltStrike-Beacon/4.9",
+  "dominio": "akira-decryptor.onion.ws",
+  "hostname": "vpn-gw.corp.local",
+  "passive_dns": ["akira-support.top", "cisco-vpn-patch.net"],
+  "hash_payload": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "hashes_todos": [
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "d41d8cd98f00b204e9800998ecf8427e"
+  ],
+  "ips_todas": ["185.220.101.47", "194.165.16.11"],
+  "nombre_malware": "Akira Ransomware (Go variant)",
+  "tacticas_secundarias": [
+    "T1078 (Valid Accounts)",
+    "T1133 (External Remote Services)",
+    "T1486 (Data Encrypted for Impact)",
+    "T1490 (Inhibit System Recovery)"
+  ],
+  "sector_victima": "Financiero / Seguros",
+  "pais_victima": "España"
+}

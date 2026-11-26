@@ -1,0 +1,881 @@
+{
+    "scenarios": [
+        {
+            "name": "LockBit3_Black_Russia",
+            "ip": "150.171.30.10",
+            "method": "POST",
+            "path": "/api/v1/auth/session",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) StealBit/2.0",
+            "mitre_id": "T1486",
+            "domain": "lockbit-decryptor.onion.ws",
+            "hostname": "lb3-node-eu.bulletproof.su",
+            "passive_dns": [
+                "decryptor-support.onion.ly",
+                "lockbit-mirror.top"
+            ],
+            "payload_hash": "f954f24e6eb85ef1b64e315491dad816",
+            "malware_name": "LockBit Black (3.0)",
+            "secondary_tactics": [
+                "T1562 (Impair Defenses)",
+                "T1110 (Brute Force)",
+                "T1562.001 (Disable or Modify Tools)",
+                "T1562.009 (Safe Mode Boot)"
+            ],
+            "target_sector": "Infraestructura Crítica / Manufactura",
+            "target_country": "Estados Unidos",
+            "_ttp_source": "CISA AA23-165A / Europol 2024 / MITRE ATT&CK G0075"
+        },
+        {
+            "name": "Akira_Ransomware_Russia",
+            "ip": "84.201.211.40",
+            "method": "POST",
+            "path": "/vpn/auth/credentials",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AnyDesk-Rclone-Bridge/1.4",
+            "mitre_id": "T1133",
+            "domain": "akira-leak-blog.onion.pet",
+            "hostname": "vpn-gateway-compromised.corp.local",
+            "passive_dns": [
+                "sonicwall-update-check.net",
+                "cisco-asa-verify.com"
+            ],
+            "payload_hash": "78d75669390e4177597faf9271ce3ad3a16a3652e145913dbfa9a5951972fcb0",
+            "malware_name": "Akira Ransomware",
+            "secondary_tactics": [
+                "T1003 (OS Credential Dumping)",
+                "T1021.001 (Remote Desktop Protocol)",
+                "T1059.001 (PowerShell)",
+                "T1490 (Inhibit System Recovery)"
+            ],
+            "target_sector": "Educación / Salud",
+            "target_country": "Canadá",
+            "_ttp_source": "CISA AA24-109A / FBI Flash 2024 / Sophos"
+        },
+        {
+            "name": "BlackBasta_Ransomware_Russia",
+            "ip": "23.54.127.209",
+            "method": "POST",
+            "path": "/owa/auth/logon.aspx",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Qakbot-Loader/4.0",
+            "mitre_id": "T1566.001",
+            "domain": "teams-helpdesk-support.com",
+            "hostname": "exch-relay-corp.local",
+            "passive_dns": [
+                "ms-teams-auth-portal.com",
+                "quick-assist-remote.net"
+            ],
+            "payload_hash": "e0411fcbbff0e20922d224c3ac8c811e",
+            "malware_name": "Black Basta (Qakbot)",
+            "secondary_tactics": [
+                "T1059.001 (PowerShell)",
+                "T1543.003 (Windows Service)",
+                "T1574.001 (DLL Search Order Hijacking)",
+                "T1484.001 (Group Policy Modification)"
+            ],
+            "target_sector": "Salud / Construcción",
+            "target_country": "Alemania",
+            "_ttp_source": "CISA AA24-131A / Trend Micro / Mandiant"
+        },
+        {
+            "name": "Rhysida_Ransomware_Unknown",
+            "ip": "20.101.57.9",
+            "method": "GET",
+            "path": "/downloads/setup-update.exe",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) CleanUpLoader/2.1",
+            "mitre_id": "T1189",
+            "domain": "rhysida-auctions.onion.ws",
+            "hostname": "dc-prod-01.victim.edu",
+            "passive_dns": [
+                "adobe-reader-update.download",
+                "chrome-extension-verify.com"
+            ],
+            "payload_hash": "f6e5f0ed974c89e2b4a47989fc987c79",
+            "malware_name": "Rhysida Ransomware",
+            "secondary_tactics": [
+                "T1003 (OS Credential Dumping)",
+                "T1482 (Domain Trust Discovery)",
+                "T1070.001 (Clear Windows Event Logs)",
+                "T1055 (Process Injection)"
+            ],
+            "target_sector": "Educación / Gobierno",
+            "target_country": "Chile",
+            "_ttp_source": "CISA AA23-319A / FBI Flash 2023 / Check Point"
+        },
+        {
+            "name": "Medusa_Ransomware_Russia",
+            "ip": "143.110.243.154",
+            "method": "POST",
+            "path": "/admin/screenconnect/setup",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Rclone-Exfil/1.65",
+            "mitre_id": "T1190",
+            "domain": "erp.ranasons.com",
+            "hostname": "fileserver-dmz.corp.local",
+            "passive_dns": [
+                "pruebas.pintacuario.mx",
+                "fortinet-patch-verify.com"
+            ],
+            "payload_hash": "983a20479a281a182d33b75c0945e447",
+            "malware_name": "Medusa Ransomware",
+            "secondary_tactics": [
+                "T1562 (Impair Defenses)",
+                "T1059.001 (PowerShell)",
+                "T1136 (Create Account)",
+                "T1486 (Data Encrypted for Impact)"
+            ],
+            "target_sector": "Salud / Manufactura",
+            "target_country": "Reino Unido",
+            "_ttp_source": "CISA AA24-049A / Palo Alto Unit42 2024"
+        },
+        {
+            "name": "Conti_WizardSpider_Russia",
+            "ip": "199.232.210.172",
+            "method": "POST",
+            "path": "/wp-admin/admin-ajax.php",
+            "user_agent": "Mozilla/5.0 (Windows NT 6.1; WOW64) TrickBot-Loader/2.3",
+            "mitre_id": "T1190",
+            "domain": "cobalt-c2-relay.xyz",
+            "hostname": "bazarloader-stager.darknet",
+            "passive_dns": [
+                "trickbot-panel-control.ru",
+                "emotet-distrib.top"
+            ],
+            "payload_hash": "d96d2bcf13d55740f3bb64d45d2db94d",
+            "malware_name": "Conti (TrickBot/BazarLoader)",
+            "secondary_tactics": [
+                "T1059.001 (PowerShell)",
+                "T1547.001 (Registry Run Keys)",
+                "T1068 (Exploitation for Privilege Escalation)",
+                "T1218.011 (Rundll32)"
+            ],
+            "target_sector": "Gubernamental / Infraestructura Crítica",
+            "target_country": "Costa Rica",
+            "_ttp_source": "CISA AA21-265A / Mandiant UNC1878 / MITRE ATT&CK G0102"
+        },
+        {
+            "name": "Clop_FIN11_Russia",
+            "ip": "184.28.89.167",
+            "method": "POST",
+            "path": "/guestaccess.aspx?cmd=upload",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) MOVEit-Exploit/1.0",
+            "mitre_id": "T1190",
+            "domain": "moveit-zero-day.clop.cloud",
+            "hostname": "transfer-node.moveit.local",
+            "passive_dns": [
+                "goany-where-mft-update.com",
+                "accellion-fta-patch.net"
+            ],
+            "payload_hash": "ba56b0c4a215b40cbe64f8f8b1f166ad",
+            "malware_name": "Clop (DEWMODE/LEMURLOOT)",
+            "secondary_tactics": [
+                "T1505.003 (Web Shell)",
+                "T1567 (Exfiltration Over Web Service)",
+                "T1070 (Indicator Removal)",
+                "T1048 (Exfiltration Over Alternative Protocol)"
+            ],
+            "target_sector": "Financiero / Corporativo",
+            "target_country": "Estados Unidos",
+            "_ttp_source": "CISA AA23-158A / Mandiant FIN11 / MITRE ATT&CK G0069"
+        },
+        {
+            "name": "ALPHV_BlackCat_Russia",
+            "ip": "64.233.181.94",
+            "method": "POST",
+            "path": "/api/v2/auth/token",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ExMatter-Exfil/3.2",
+            "mitre_id": "T1486",
+            "domain": "alphv-decryptor-chat.onion.ws",
+            "hostname": "dc-admin-01.healthcare.local",
+            "passive_dns": [
+                "nitrogen-malvertising.click",
+                "cobalt-beacon-relay.xyz"
+            ],
+            "payload_hash": "2be48ff323cb01f43f28e4572cbe9b92",
+            "malware_name": "ALPHV/BlackCat (Rust)",
+            "secondary_tactics": [
+                "T1562.001 (Disable or Modify Tools)",
+                "T1070.001 (Clear Windows Event Logs)",
+                "T1134.002 (Create Process with Token)",
+                "T1490 (Inhibit System Recovery)"
+            ],
+            "target_sector": "Salud / Energía",
+            "target_country": "Estados Unidos",
+            "_ttp_source": "CISA AA23-353A / FBI Flash 2022 / MITRE ATT&CK G1006"
+        },
+        {
+            "name": "Play_PlayCrypt_Unknown",
+            "ip": "20.12.23.50",
+            "method": "POST",
+            "path": "/autodiscover/autodiscover.json",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Grixba-Scanner/1.5",
+            "mitre_id": "T1190",
+            "domain": "play-news-leaks.onion.ws",
+            "hostname": "exchange-prod.corp.local",
+            "passive_dns": [
+                "fortios-update-portal.com",
+                "proxynotshell-check.net"
+            ],
+            "payload_hash": "0a12b53d92f56d3dafb4e68083f94654",
+            "malware_name": "Play/PlayCrypt",
+            "secondary_tactics": [
+                "T1003.001 (LSASS Memory)",
+                "T1003.003 (NTDS)",
+                "T1562.001 (Disable or Modify Tools)",
+                "T1560.001 (Archive via Utility)",
+                "T1489 (Service Stop)"
+            ],
+            "target_sector": "Gobierno / Transporte",
+            "target_country": "Argentina",
+            "_ttp_source": "CISA AA23-352A / Trend Micro 2022 / Avertium"
+        },
+        {
+            "name": "Royal_BlackSuit_Russia",
+            "ip": "184.30.21.171",
+            "method": "POST",
+            "path": "/remote/logincheck",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) CobaltStrike-Beacon/4.9",
+            "mitre_id": "T1566.001",
+            "domain": "royal-helpdesk-chat.onion.ws",
+            "hostname": "ad-controller.victim.local",
+            "passive_dns": [
+                "callback-support-royal.com",
+                "chisel-tunnel-proxy.net"
+            ],
+            "payload_hash": "d0457a54a4905ed5d2bb8a2b7ef7be0f",
+            "malware_name": "Royal/BlackSuit (Conti fork)",
+            "secondary_tactics": [
+                "T1027.006 (HTML Smuggling)",
+                "T1055 (Process Injection)",
+                "T1482 (Domain Trust Discovery)",
+                "T1550.002 (Pass the Hash)"
+            ],
+            "target_sector": "Salud / Manufactura",
+            "target_country": "Brasil",
+            "_ttp_source": "CISA AA23-061A / MSTIC / Trend Micro"
+        },
+        {
+            "name": "BianLian_Ransomware_Russia",
+            "ip": "40.69.42.241",
+            "method": "POST",
+            "path": "/ecp/CurrentVersion/exporttool",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) GoLang-Backdoor/2.4",
+            "mitre_id": "T1133",
+            "domain": "bianlian-extortion-blog.onion.ws",
+            "hostname": "vpn-gateway-sonicwall.corp.local",
+            "passive_dns": [
+                "proxyshell-exploit-kit.com",
+                "rdp-brute-relay.net"
+            ],
+            "payload_hash": "eab3acdd2b9415686df2c0f8bacb08e9",
+            "malware_name": "BianLian (Go-based)",
+            "secondary_tactics": [
+                "T1059 (Command and Scripting Interpreter)",
+                "T1082 (System Information Discovery)",
+                "T1518.001 (Security Software Discovery)",
+                "T1486 (Data Encrypted for Impact)"
+            ],
+            "target_sector": "Legal / Infraestructura Crítica",
+            "target_country": "Australia",
+            "_ttp_source": "CISA AA23-136A / FBI / ACSC 2023"
+        },
+        {
+            "name": "HuntersInternational_Hive_Unknown",
+            "ip": "45.61.136.200",
+            "method": "GET",
+            "path": "/remote/fgt_lang?lang=../../etc/passwd",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) SharpRhino-RAT/1.0",
+            "mitre_id": "T1190",
+            "domain": "hunters-intl-leaks.onion.ws",
+            "hostname": "esxi-host-01.datacenter.local",
+            "passive_dns": [
+                "hive-decryptor-legacy.net",
+                "world-leaks-portal.com"
+            ],
+            "payload_hash": "a8e97fe5a7115e42759d67f7e4d88b0d",
+            "malware_name": "Hunters International (Hive fork)",
+            "secondary_tactics": [
+                "T1106 (Native API)",
+                "T1547 (Boot or Logon Autostart Execution)",
+                "T1562 (Impair Defenses)",
+                "T1486 (Data Encrypted for Impact)"
+            ],
+            "target_sector": "Logística / Manufactura",
+            "target_country": "México",
+            "_ttp_source": "Recorded Future 2023 / Sophos / WithSecure"
+        },
+        {
+            "name": "Cactus_Ransomware_Unknown",
+            "ip": "185.220.101.34",
+            "method": "GET",
+            "path": "/sense/app/migration?next=/qmc",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chisel-Tunnel/1.8",
+            "mitre_id": "T1190",
+            "domain": "cactus-ransom-blog.onion.ws",
+            "hostname": "qlik-sense-prod.analytics.local",
+            "passive_dns": [
+                "fortinet-vpn-patch.com",
+                "splashtop-remote-verify.net"
+            ],
+            "payload_hash": "7e525ef64a4e27fbb325d7cb4653f0a1",
+            "malware_name": "Cactus Ransomware",
+            "secondary_tactics": [
+                "T1053.005 (Scheduled Task)",
+                "T1562.001 (Disable or Modify Tools)",
+                "T1003.001 (OS Credential Dumping)",
+                "T1567.002 (Exfiltration to Cloud Storage)"
+            ],
+            "target_sector": "Financiero / Manufactura",
+            "target_country": "España",
+            "_ttp_source": "Kroll 2023 / Arctic Wolf / Trend Micro"
+        },
+        {
+            "name": "BrainCipher_LockBitFork_Unknown",
+            "ip": "103.152.35.77",
+            "method": "POST",
+            "path": "/cgi-bin/upload.cgi",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) LockBitBlack-Fork/1.1",
+            "mitre_id": "T1204.002",
+            "domain": "braincipher-support.onion.ws",
+            "hostname": "gov-datacenter-main.id",
+            "passive_dns": [
+                "lockbit-builder-leaked.com",
+                "brain-decrypt-portal.net"
+            ],
+            "payload_hash": "8ff61e4156c10b085e0c2233f24e8501",
+            "malware_name": "Brain Cipher (LockBit Black fork)",
+            "secondary_tactics": [
+                "T1070.004 (File Deletion)",
+                "T1562.001 (Disable or Modify Tools)",
+                "T1083 (File and Directory Discovery)",
+                "T1486 (Data Encrypted for Impact)"
+            ],
+            "target_sector": "Gubernamental / Tecnológico",
+            "target_country": "Indonesia",
+            "_ioc_source": "real",
+            "_ttp_source": "Zscaler 2024 / Group-IB / CISA"
+        },
+        {
+            "name": "Qilin_Agenda_Russia",
+            "ip": "193.233.20.13",
+            "method": "POST",
+            "path": "/remote/logincheck",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Rclone-Exfil/1.7",
+            "mitre_id": "T1190",
+            "domain": "qilin-leaks-blog.onion.ws",
+            "hostname": "vpn-gw-fortinet.corp.local",
+            "passive_dns": [
+                "fortinet-vpn-auth-verify.net",
+                "qilin-support-chat.top"
+            ],
+            "payload_hash": "70ce58d8e514f09761ee657c358ad99c",
+            "malware_name": "Qilin/Agenda (Go-based)",
+            "secondary_tactics": [
+                "T1562.001 (Disable or Modify Tools)",
+                "T1003.001 (LSASS Memory)",
+                "T1567.002 (Exfiltration to Cloud Storage)",
+                "T1490 (Inhibit System Recovery)"
+            ],
+            "target_sector": "Salud / Educación",
+            "target_country": "Reino Unido",
+            "_ioc_source": "real",
+            "_api_group_match": "qilin",
+            "_ttp_source": "MITRE ATT&CK G1036 / Trend Micro / Sophos 2024"
+        },
+        {
+            "name": "Fog_Ransomware_Unknown",
+            "ip": "185.81.68.90",
+            "method": "POST",
+            "path": "/vpn/portal/access",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AnyDesk-Bridge/3.1",
+            "mitre_id": "T1133",
+            "domain": "fog-data-leaks.onion.ws",
+            "hostname": "sonicwall-vpn-gw.edu.local",
+            "passive_dns": [
+                "sonicwall-firmware-update.net",
+                "fog-decrypt-support.xyz"
+            ],
+            "payload_hash": "bea2f3f170730aa3076afb96dc9b7c91",
+            "malware_name": "Fog Ransomware",
+            "secondary_tactics": [
+                "T1078 (Valid Accounts)",
+                "T1003.001 (LSASS Memory)",
+                "T1486 (Data Encrypted for Impact)",
+                "T1490 (Inhibit System Recovery)"
+            ],
+            "target_sector": "Educación / Investigación",
+            "target_country": "Estados Unidos",
+            "_ioc_source": "real",
+            "_api_group_match": "fog",
+            "_ttp_source": "Arctic Wolf 2024 / Sophos Rapid Response / CISA Advisory"
+        },
+        {
+            "name": "Trigona_Ransomware_Unknown",
+            "ip": "37.120.141.167",
+            "method": "POST",
+            "path": "/api/v1/auth/session",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Cobalt-Strike-Beacon/4.7",
+            "mitre_id": "T1190",
+            "domain": "trigona-ransom-chat.onion.ws",
+            "hostname": "mssql-db-prod.corp.local",
+            "passive_dns": [
+                "mssql-remote-admin-tool.com",
+                "trigona-decrypt-portal.net"
+            ],
+            "payload_hash": "03168351df3417a663813b8e732b5853",
+            "malware_name": "Trigona Ransomware",
+            "secondary_tactics": [
+                "T1078 (Valid Accounts)",
+                "T1059.001 (PowerShell)",
+                "T1110.003 (Password Spraying)",
+                "T1490 (Inhibit System Recovery)"
+            ],
+            "target_sector": "Manufactura / Financiero",
+            "target_country": "Estados Unidos",
+            "_ioc_source": "real",
+            "_api_group_match": "trigona",
+            "_ttp_source": "Palo Alto Unit42 2023 / SentinelOne / Ukrainian SSSCIP Report"
+        },
+        {
+            "name": "RaWorld_BabukFork_Unknown",
+            "ip": "154.213.65.99",
+            "method": "GET",
+            "path": "/owa/auth/logon.aspx",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AnyDesk-Atera-Agent/2.1",
+            "mitre_id": "T1190",
+            "domain": "raworld-extortion-news.onion.ws",
+            "hostname": "exchange-prod-01.corp.local",
+            "passive_dns": [
+                "ra-group-support-chat.com",
+                "raworld-decrypt-files.top"
+            ],
+            "payload_hash": "2b49be93ee9778f694ef80f9f20cd438",
+            "malware_name": "RaWorld (Babuk fork)",
+            "secondary_tactics": [
+                "T1021.001 (Remote Desktop Protocol)",
+                "T1562.001 (Disable or Modify Tools)",
+                "T1567.002 (Exfiltration to Cloud Storage)",
+                "T1489 (Service Stop)"
+            ],
+            "target_sector": "Manufactura / Legal",
+            "target_country": "India",
+            "_ioc_source": "real",
+            "_api_group_match": "raworld",
+            "_ttp_source": "Broadcom Symantec 2024 / Trend Micro APT Group Ra"
+        },
+        {
+            "name": "Lynx_INCFork_Unknown",
+            "ip": "95.164.17.24",
+            "method": "POST",
+            "path": "/rdp/gateway/login",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) CobaltStrike-Beacon/4.8",
+            "mitre_id": "T1133",
+            "domain": "lynx-ransom-leaks.onion.ws",
+            "hostname": "dc-prod-01.victim.local",
+            "passive_dns": [
+                "lynx-support-decrypt.com",
+                "inc-ransom-fork-chat.net"
+            ],
+            "payload_hash": "54fc776c751e4f7e81c7309cf469a715",
+            "malware_name": "Lynx (INC Ransom fork)",
+            "secondary_tactics": [
+                "T1003.001 (LSASS Memory)",
+                "T1070.001 (Clear Windows Event Logs)",
+                "T1550.002 (Pass the Hash)",
+                "T1486 (Data Encrypted for Impact)"
+            ],
+            "target_sector": "Legal / Servicios Profesionales",
+            "target_country": "Francia",
+            "_ioc_source": "real",
+            "_api_group_match": "lynx",
+            "_ttp_source": "Rapid7 2024 / Huntress Labs / CISA #StopRansomware"
+        },
+        {
+            "name": "Ransomhub_Ransomware_Live",
+            "ip": "229.147.203.209",
+            "method": "POST",
+            "path": "/rdp/gateway/login",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Metasploit-Handler/3.1",
+            "mitre_id": "T1078",
+            "domain": "ransomhub-leaks.onion.ws",
+            "hostname": "fileserver.corp.local",
+            "passive_dns": [
+                "mfa-bypass-check.net",
+                "mfa-bypass-check.com"
+            ],
+            "payload_hash": "565327a4c4b425dc1f8d63dbbf9c9f76",
+            "malware_name": "Ransomhub",
+            "secondary_tactics": [
+                "T1547.001 (Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder)",
+                "T1003.008 (OS Credential Dumping: /etc/passwd and /etc/shadow)",
+                "T1057 (Process Discovery)",
+                "T1033 (System Owner/User Discovery)"
+            ],
+            "target_sector": "Construcción / Inmobiliario",
+            "target_country": "Corea del Sur",
+            "_ioc_source": "synthetic",
+            "_ttp_source": "CISA AA24-242A / Symantec 2024 / ESET"
+        },
+        {
+            "name": "Dragonforce_Ransomware_Live",
+            "ip": "33.185.37.243",
+            "method": "GET",
+            "path": "/api/v1/auth/session",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Rclone-Exfil/1.2",
+            "mitre_id": "T1204.002",
+            "domain": "dragonforce-help.cloud",
+            "hostname": "citrix-gw.victim.local",
+            "passive_dns": [
+                "fortinet-config-sync.net",
+                "rdp-gateway-check.xyz"
+            ],
+            "payload_hash": "adf8e5347f4012709209d9ad3847d6f4",
+            "malware_name": "Dragonforce",
+            "secondary_tactics": [
+                "T1486 (Data Encrypted for Impact)",
+                "T1562.001 (Impair Defenses: Disable or Modify Tools)",
+                "T1070.004 (Indicator Removal: File Deletion)",
+                "T1083 (File and Directory Discovery)"
+            ],
+            "target_sector": "Legal / Servicios Profesionales",
+            "target_country": "Estados Unidos",
+            "_ioc_source": "synthetic",
+            "_ttp_source": "Secureworks 2024 / BleepingComputer / MITRE ATT&CK composite"
+        },
+        {
+            "name": "Safepay_Ransomware_Live",
+            "ip": "52.44.45.8",
+            "method": "POST",
+            "path": "/rdp/gateway/login",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AnyDesk-Bridge/3.5",
+            "mitre_id": "T1078",
+            "domain": "safepay-news.click",
+            "hostname": "exchange-01.internal",
+            "passive_dns": [
+                "safepay-mirror.org",
+                "fortinet-config-sync.top"
+            ],
+            "payload_hash": "cd96fa8de2e4d893fb7899edc7e7a84d",
+            "malware_name": "Safepay",
+            "secondary_tactics": [
+                "T1560.003 (Archive Collected Data: Archive via Custom Method)",
+                "T1057 (Process Discovery)",
+                "T1129 (Shared Modules)",
+                "T1091 (Replication Through Removable Media)"
+            ],
+            "target_sector": "Tecnológico / Telecomunicaciones",
+            "target_country": "Japón",
+            "_ioc_source": "synthetic",
+            "_ttp_source": "Huntress Labs 2024 / MITRE ATT&CK composite"
+        },
+        {
+            "name": "8Base_Ransomware_Live",
+            "ip": "30.106.72.245",
+            "method": "GET",
+            "path": "/rest/api/latest/auth",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) GoLang-Backdoor/3.1",
+            "mitre_id": "T1053",
+            "domain": "8base-support.onion.ws",
+            "hostname": "db-master.ad.local",
+            "passive_dns": [
+                "8base-mirror.com",
+                "fortinet-config-sync.xyz"
+            ],
+            "payload_hash": "a0c13bdbcd44bb2f799ce29a0b5538de",
+            "malware_name": "8Base",
+            "secondary_tactics": [
+                "T1486 (Data Encrypted for Impact)",
+                "T1490 (Inhibit System Recovery)",
+                "T1547 (Boot or Logon Autostart Execution)",
+                "T1497 (Virtualization/Sandbox Evasion)"
+            ],
+            "target_sector": "Gubernamental / Defensa",
+            "target_country": "República Checa",
+            "_ioc_source": "synthetic",
+            "_ttp_source": "VMware Carbon Black 2023 / Palo Alto Unit42"
+        },
+        {
+            "name": "Thegentlemen_Ransomware_Live",
+            "ip": "207.14.245.63",
+            "method": "POST",
+            "path": "/api/v1/session/create",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Mimikatz-Dump/3.4",
+            "mitre_id": "T1078",
+            "domain": "thegentlemen-portal.net",
+            "hostname": "db-master.internal",
+            "passive_dns": [
+                "vpn-auth-patch.org",
+                "ssl-cert-update.net"
+            ],
+            "payload_hash": "ca5d2e63ebafd0a9f43db98d60fb0ff4",
+            "malware_name": "Thegentlemen",
+            "secondary_tactics": [
+                "T1484.001 (Domain Policy Modification: Group Policy Modification)",
+                "T1071.001 (Application Layer Protocol: Web Protocols)",
+                "T1046 (Network Service Discovery)",
+                "T1048.001 (Exfiltration Over Alternative Protocol: Exfiltration Over Symmetric Encrypted Non-C2 Protocol)"
+            ],
+            "target_sector": "Logística / Transporte",
+            "target_country": "Australia",
+            "_ioc_source": "synthetic",
+            "_ttp_source": "MITRE ATT&CK composite / sintético 2024"
+        },
+        {
+            "name": "Everest_Ransomware_Live",
+            "ip": "120.245.68.59",
+            "method": "GET",
+            "path": "/admin/login",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AnyDesk-Bridge/2.4",
+            "mitre_id": "T1486",
+            "domain": "everest-service.top",
+            "hostname": "dc-prod.victim.local",
+            "passive_dns": [
+                "everest-mirror.com",
+                "vpn-auth-patch.com"
+            ],
+            "payload_hash": "33fa7ccd3e82a5c12617b058e7ec28fb",
+            "malware_name": "Everest",
+            "secondary_tactics": [
+                "T1490 (Inhibit System Recovery)",
+                "T1140 (Deobfuscate/Decode Files or Information)",
+                "T1021.002 (Remote Services: SMB/Windows Admin Shares)",
+                "T1489 (Service Stop)"
+            ],
+            "target_sector": "Legal / Servicios Profesionales",
+            "target_country": "República Checa",
+            "_ioc_source": "synthetic",
+            "_ttp_source": "CISA / FBI composite 2024 / Trend Micro"
+        },
+        {
+            "name": "Hunters_Ransomware_Live",
+            "ip": "67.222.125.106",
+            "method": "POST",
+            "path": "/rest/api/latest/auth",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) SystemBC-Proxy/2.9",
+            "mitre_id": "T1106",
+            "domain": "hunters-portal.onion.ws",
+            "hostname": "vpn-gw.corp.local",
+            "passive_dns": [
+                "sso-portal-verify.net",
+                "hunters-mirror.top"
+            ],
+            "payload_hash": "b61d42d517d264c35b602d2152616b36",
+            "malware_name": "Hunters",
+            "secondary_tactics": [
+                "T1082 (System Information Discovery)",
+                "T1129 (Shared Modules)",
+                "T1486 (Data Encrypted for Impact)",
+                "T1083 (File and Directory Discovery)"
+            ],
+            "target_sector": "Energía / Infraestructura Crítica",
+            "target_country": "Sudáfrica",
+            "_ioc_source": "synthetic",
+            "_ttp_source": "CrowdStrike 2023 / MITRE ATT&CK composite"
+        },
+        {
+            "name": "Nightspire_Ransomware_Live",
+            "ip": "17.1.32.215",
+            "method": "POST",
+            "path": "/rdp/gateway/login",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Sliver-Implant/4.7",
+            "mitre_id": "T1078",
+            "domain": "nightspire-news.xyz",
+            "hostname": "ad-controller.corp.local",
+            "passive_dns": [
+                "exchange-autodiscover.org",
+                "vpn-auth-patch.org"
+            ],
+            "payload_hash": "61231ab904265799de8e3aac134b9d13",
+            "malware_name": "Nightspire",
+            "secondary_tactics": [
+                "T1218 (System Binary Proxy Execution)",
+                "T1110 (Brute Force)",
+                "T1053 (Scheduled Task/Job)",
+                "T1190 (Exploit Public-Facing Application)"
+            ],
+            "target_sector": "Salud / Farmacéutico",
+            "target_country": "Estados Unidos",
+            "_ioc_source": "synthetic",
+            "_ttp_source": "MITRE ATT&CK composite / sintético 2025"
+        },
+        {
+            "name": "Sinobi_Ransomware_Live",
+            "ip": "226.172.82.66",
+            "method": "POST",
+            "path": "/api/v1/session/create",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) CobaltStrike-Beacon/2.7",
+            "mitre_id": "T1078",
+            "domain": "sinobi-support.cloud",
+            "hostname": "vpn-gw.corp.local",
+            "passive_dns": [
+                "mfa-bypass-check.xyz",
+                "ssl-cert-update.top"
+            ],
+            "payload_hash": "be43b1a2b6312670f56d680d57736cb4",
+            "malware_name": "Sinobi",
+            "secondary_tactics": [
+                "T1068 (Exploitation for Privilege Escalation)",
+                "T1566 (Phishing)",
+                "T1567.002 (Exfiltration Over Web Service: Exfiltration to Cloud Storage)",
+                "T1573.001 (Encrypted Channel: Symmetric Cryptography)"
+            ],
+            "target_sector": "Energía / Infraestructura Crítica",
+            "target_country": "Francia",
+            "_ioc_source": "synthetic",
+            "_ttp_source": "MITRE ATT&CK composite / sintético 2025"
+        },
+        {
+            "name": "Hive_Ransomware_Live",
+            "ip": "111.200.96.87",
+            "method": "POST",
+            "path": "/api/v1/session/create",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) SharpRhino-RAT/4.4",
+            "mitre_id": "T1078",
+            "domain": "hive-decryptor.top",
+            "hostname": "backup-srv.internal",
+            "passive_dns": [
+                "fortinet-config-sync.xyz",
+                "fortinet-config-sync.org"
+            ],
+            "payload_hash": "26f6c8d78bc83f8b8f571d3f86f9ac2f",
+            "malware_name": "Hive",
+            "secondary_tactics": [
+                "T1219 (Remote Access Software)",
+                "T1003.001 (OS Credential Dumping: LSASS Memory)",
+                "T1070.001 (Indicator Removal: Clear Windows Event Logs)",
+                "T1562.001 (Disable or Modify Tools)"
+            ],
+            "target_sector": "Salud / Farmacéutico",
+            "target_country": "Arabia Saudita",
+            "_ioc_source": "synthetic",
+            "_ttp_source": "CISA AA22-321A / FBI / Europol 2022"
+        },
+        {
+            "name": "Vicesociety_Ransomware_Live",
+            "ip": "233.70.157.243",
+            "method": "POST",
+            "path": "/rdp/gateway/login",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AnyDesk-Bridge/2.2",
+            "mitre_id": "T1078",
+            "domain": "vicesociety-update.click",
+            "hostname": "db-master.corp.local",
+            "passive_dns": [
+                "mfa-bypass-check.top",
+                "mfa-bypass-check.xyz"
+            ],
+            "payload_hash": "2e2a5354e03a1836e3037141b78cd530",
+            "malware_name": "Vicesociety",
+            "secondary_tactics": [
+                "T1190 (Exploit Public-Facing Application)",
+                "T1486 (Data Encrypted for Impact)",
+                "T1021.001 (Remote Services: Remote Desktop Protocol)",
+                "T1021.002 (Remote Services: SMB/Windows Admin Shares)"
+            ],
+            "target_sector": "Construcción / Inmobiliario",
+            "target_country": "Finlandia",
+            "_ioc_source": "synthetic",
+            "_ttp_source": "CISA AA22-249A / Palo Alto Unit42 2022"
+        },
+        {
+            "name": "Blacksuit_Ransomware_Live",
+            "ip": "233.23.138.251",
+            "method": "GET",
+            "path": "/rest/api/latest/auth",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) SharpRhino-RAT/2.1",
+            "mitre_id": "T1021.001",
+            "domain": "blacksuit-service.click",
+            "hostname": "db-master.victim.local",
+            "passive_dns": [
+                "mfa-bypass-check.com",
+                "mfa-bypass-check.org"
+            ],
+            "payload_hash": "e0d927983aa71907ebbbb4aef1c3c0fd",
+            "malware_name": "Blacksuit",
+            "secondary_tactics": [
+                "T1566.002 (Phishing: Spear phishing Link)",
+                "T1562.001 (Impair Defenses: Disable or Modify Tools)",
+                "T1190 (Exploit Public-Facing Application)",
+                "T1566 (Phishing)"
+            ],
+            "target_sector": "Energía / Infraestructura Crítica",
+            "target_country": "Bélgica",
+            "_ioc_source": "synthetic",
+            "_ttp_source": "FBI Flash 2024 / CISA Advisory / Trend Micro"
+        },
+        {
+            "name": "Devman_Ransomware_Live",
+            "ip": "184.114.180.234",
+            "method": "POST",
+            "path": "/rdp/gateway/login",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Sliver-Implant/5.3",
+            "mitre_id": "T1078",
+            "domain": "devman-decryptor.cloud",
+            "hostname": "citrix-gw.ad.local",
+            "passive_dns": [
+                "rdp-gateway-check.top",
+                "vpn-auth-patch.top"
+            ],
+            "payload_hash": "c00a0ec284998a36fcaf0b0843c155d7",
+            "malware_name": "Devman",
+            "secondary_tactics": [
+                "T1068 (Exploitation for Privilege Escalation)",
+                "T1082 (System Information Discovery)",
+                "T1018 (Remote System Discovery)",
+                "T1203 (Exploitation for Client Execution)"
+            ],
+            "target_sector": "Retail / Comercio",
+            "target_country": "Finlandia",
+            "_ioc_source": "synthetic",
+            "_ttp_source": "MITRE ATT&CK composite / sintético 2024"
+        },
+        {
+            "name": "Stormous_Ransomware_Live",
+            "ip": "177.21.179.127",
+            "method": "POST",
+            "path": "/rdp/gateway/login",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Mimikatz-Dump/1.5",
+            "mitre_id": "T1078",
+            "domain": "stormous-portal.cloud",
+            "hostname": "web-dmz.victim.local",
+            "passive_dns": [
+                "mfa-bypass-check.xyz",
+                "stormous-mirror.com"
+            ],
+            "payload_hash": "d8178a5471455dae78b873a7506283b7",
+            "malware_name": "Stormous",
+            "secondary_tactics": [
+                "T1053 (Scheduled Task/Job)",
+                "T1059.005 (Command and Scripting Interpreter: Visual Basic)",
+                "T1560 (Archive Collected Data)",
+                "T1505.003 (Server Software Component: Web Shell)"
+            ],
+            "target_sector": "Medios / Entretenimiento",
+            "target_country": "Suiza",
+            "_ioc_source": "synthetic",
+            "_ttp_source": "Group-IB 2022 / MITRE ATT&CK composite"
+        },
+        {
+            "name": "Coinbasecartel_Ransomware_Live",
+            "ip": "211.151.195.120",
+            "method": "POST",
+            "path": "/api/v1/session/create",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AnyDesk-Bridge/5.3",
+            "mitre_id": "T1078.004",
+            "domain": "coinbasecartel-leaks.top",
+            "hostname": "ad-controller.corp.local",
+            "passive_dns": [
+                "coinbasecartel-mirror.com",
+                "fortinet-config-sync.org"
+            ],
+            "payload_hash": "1d4fbda19a650006b6ec4ed8e6108aca",
+            "malware_name": "Coinbasecartel",
+            "secondary_tactics": [
+                "T1657 (Financial Theft)",
+                "T1133 (External Remote Services)",
+                "T1566.003 (Phishing: Spearphishing Voice (Vishing))",
+                "T1018 (Remote System Discovery)"
+            ],
+            "target_sector": "Tecnológico / Telecomunicaciones",
+            "target_country": "Estados Unidos",
+            "_ioc_source": "synthetic",
+            "_ttp_source": "MITRE ATT&CK composite / sintético 2024"
+        }
+    ]
+}

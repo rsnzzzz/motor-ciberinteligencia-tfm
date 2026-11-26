@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Informe de Ciberinteligencia</title>
+    <style>
+        @font-face {
+            font-family: 'Calibri';
+            src: url('file:///C:/Windows/Fonts/calibri.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Calibri';
+            src: url('file:///C:/Windows/Fonts/calibrib.ttf') format('truetype');
+            font-weight: bold;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Calibri';
+            src: url('file:///C:/Windows/Fonts/calibrii.ttf') format('truetype');
+            font-weight: normal;
+            font-style: italic;
+        }
+        @page {
+            size: A4;
+            margin: 2.2cm 2cm 2.4cm 2cm;
+        }
+        @page :first {
+            margin: 0;
+        }
+
+        body {
+            font-family: Calibri, "Segoe UI", Arial, sans-serif;
+            color: #1c2536;
+            line-height: 1.5;
+            font-size: 11pt;
+            background-color: #ffffff;
+        }
+
+        /* ── Salto de página por sección ── */
+        .seccion { page-break-before: always; margin-bottom: 20pt; }
+
+        /* ── Portada ── */
+        .kicker {
+            color: #c0392b;
+            font-size: 8pt;
+            letter-spacing: 3pt;
+            text-transform: uppercase;
+            margin: 0 0 10px 0;
+            font-family: Consolas, "Courier New", monospace;
+        }
+        .doc-title {
+            color: #0d1b2a;
+            font-size: 24pt;
+            font-weight: bold;
+            line-height: 1.12;
+            margin: 0 0 8px 0;
+        }
+        .doc-sub {
+            color: #455060;
+            font-size: 10.5pt;
+            margin: 0 0 14px 0;
+        }
+        .rule {
+            border-top: 1px solid #0d1b2a;
+            margin: 6px 0 8px 0;
+        }
+        .meta-line {
+            color: #8091a5;
+            font-size: 8.5pt;
+            margin: 0 0 22px 0;
+        }
+
+        /* ── Bloques clasificación ── */
+        .clasif { width:100%; border-collapse:collapse; margin-bottom:10px; }
+        .clasif td {
+            border: 1px solid #c8d4e0;
+            padding: 9px 13px;
+            vertical-align: middle;
+        }
+        .clasif .lbl { color:#8091a5; font-size:7.5pt; text-transform:uppercase; letter-spacing:1pt; }
+        .clasif .big { color:#1a2535; font-size:13pt; font-weight:bold; letter-spacing:0.5pt; }
+        .clasif .small { color:#455060; font-size:8.5pt; }
+        /* Badge de severidad */
+        .sev-badge { display:inline-block; color:#ffffff; font-size:10pt;
+            font-weight:bold; letter-spacing:1pt; padding:3px 10px;
+            text-transform:uppercase; }
+
+        /* ── Gauge de confianza ── */
+        .gauge { width:100%; border-collapse:collapse; margin-top:7px; }
+        .gauge td { padding:0; height:9px; border:none; }
+        .gauge-fill  { background-color:#1a2535; }
+        .gauge-track { background-color:#dfe3e7; }
+
+        /* ── Títulos de sección ── */
+        .h2 {
+            color: #ffffff;
+            font-size: 13pt;
+            font-weight: bold;
+            font-family: Calibri, "Segoe UI", Arial, sans-serif;
+            background-color: #0d1b2a;
+            border-left: 6px solid #c0392b;
+            padding: 8px 13px;
+            margin: 0 0 14px 0;
+            letter-spacing: 0.5pt;
+            text-transform: uppercase;
+            page-break-after: avoid;
+        }
+        .h3 {
+            color: #0d1b2a;
+            font-size: 11pt;
+            font-weight: bold;
+            font-family: Calibri, "Segoe UI", Arial, sans-serif;
+            margin: 16px 0 6px 0;
+            border-left: 4px solid #1e3a54;
+            padding: 4px 9px;
+            background-color: #edf0f4;
+            text-transform: uppercase;
+            letter-spacing: 0.5pt;
+            page-break-after: avoid;
+        }
+        .lead { font-size: 10pt; color: #3c4654; margin: 0 0 10px 0; text-align: justify; }
+
+        /* ── Cajas ── */
+        .box {
+            background-color: #ffffff;
+            border: 1px solid #d0d8e4;
+            border-left: 5px solid #0d1b2a;
+            padding: 11px 14px;
+            margin: 10px 0;
+        }
+        .box p { margin: 5px 0; }
+        .quote {
+            background-color: #ffffff;
+            border: 1px solid #d0d8e4;
+            border-left: 5px solid #1e3a54;
+            padding: 9px 13px;
+            margin: 10px 0;
+            font-size: 9.5pt;
+        }
+
+        /* ── Tablas ── */
+        table.data { width:100%; border-collapse:collapse; margin:10px 0; font-size:9.5pt; }
+        table.data th {
+            background-color: #0d1b2a; color: #ffffff; padding: 6px 10px; text-align: left;
+            font-weight: bold; font-size: 8pt; letter-spacing: 1pt; text-transform: uppercase;
+            border: 1px solid #0d1b2a; line-height: 1.3;
+            border-bottom: 2px solid #1e3a54;
+        }
+        table.data td { border: 1px solid #d0d8e4; padding: 6px 9px; vertical-align: top; line-height: 1.45; }
+        table.data td.key { font-weight: bold; color: #0d1b2a; width: 30%; border-left: 3px solid #1e3a54; background-color: #f5f7fa; }
+        table.data tr.even td { background-color: #f1f4f8; }
+        table.data.compact th, table.data.compact td { padding:3px 9px; }
+
+        /* ── Modelo del Diamante ── */
+        .diamond { width:100%; border-collapse:collapse; margin-top:6px; }
+        .diamond td {
+            width:50%; vertical-align:top; padding:0;
+            border:1px solid #c8d4e0;
+        }
+        .q-title {
+            background-color:#1a2535; color:#ffffff; font-weight:bold;
+            font-size:8pt; padding:4px 9px;
+            text-transform:uppercase; letter-spacing:0.5pt;
+        }
+        .q-body { padding:6px 9px; font-size:8pt; }
+        .q-body p { margin:2px 0; }
+        .q-body ul { margin:2px 0; padding-left:12px; }
+        .q-body li { margin:1px 0; }
+
+        /* ── Diagrama gráfico del Diamante (PNG) ── */
+        .diagrama { text-align:center; margin:6px 0 14px 0; }
+        .figura { text-align:center; font-size:8pt; color:#8091a5;
+                  font-style:normal; margin:4px 0 0 0; }
+
+        /* ── Kill Chain — pills ── */
+        .kc-pills { width:100%; border-collapse:collapse; margin-bottom:8px; }
+        .kc-pills td { text-align:center; padding:8px 2px; font-size:7.5pt;
+                       border:2px solid #ffffff; width:14.2%; letter-spacing:0.3pt; }
+        .kc-pills .on  { background-color:#c0392b; color:#ffffff; font-weight:bold; text-transform:uppercase; }
+        .kc-pills .off { background-color:#e8ecf2; color:#455060; font-weight:normal; text-transform:uppercase; }
+
+        /* ── Mitigaciones ── */
+        .mit { padding:9px 13px; border:1px solid #d0d8e4;
+               border-left:5px solid #0d1b2a;
+               background:#ffffff; margin-bottom:9px; font-size:9.5pt; }
+
+        /* ── Utilidades ── */
+        .mono { font-family: Consolas, monospace; font-size: 0.82em;
+                background-color: #eaecf2; padding: 1px 4px; color: #0d1b2a;
+                word-break: break-all; word-wrap: break-word; }
+        .muted { color: #8091a5; }
+        ul { margin: 4px 0; padding-left: 16px; }
+        li { margin-bottom: 3px; }
+
+        /* ── Enlaces a MITRE ATT&CK ── */
+        a, a.mitre { color:#2563eb; text-decoration:none; }
+        a.mitre { font-weight:bold; color:#2563eb; }
+
+        /* ── Lista de hashes IoC (acotada, con ajuste de línea) ── */
+        .hash-list { margin:4px 0 0 0; padding-left:0; list-style:none; }
+        .hash-list li { font-family:Consolas,monospace; font-size:7.5pt;
+                        word-break:break-all; margin-bottom:2px; line-height:1.5; color:#2b2b2b; }
+    </style>
+</head>
+<body>
+
+    {% set conf_pct = analisis.confianza | replace('%','') | int %}
+    {% if conf_pct >= 90 %}{% set sev_lbl = 'CRÍTICO' %}{% set sev_col = '#b32d2d' %}
+    {% elif conf_pct >= 75 %}{% set sev_lbl = 'ALTO' %}{% set sev_col = '#d97706' %}
+    {% elif conf_pct >= 55 %}{% set sev_lbl = 'MEDIO' %}{% set sev_col = '#b8901e' %}
+    {% else %}{% set sev_lbl = 'BAJO' %}{% set sev_col = '#2e7d32' %}{% endif %}
+
+    {% set es_simulacion = (ataque._ioc_source | default('synthetic')) != 'real' %}
+
+
+    <!-- ═══════════════ PORTADA EMPRESA (full-bleed, página 1) ═══════════════ -->
+    <div style="background:#0d1b2a; height:273mm; padding:0; position:relative; overflow:hidden;">
+
+        <!-- Franja roja superior -->
+        <div style="width:100%; height:6mm; background:#c0392b;"></div>
+
+        <!-- Clasificación + TLP -->
+        <div style="padding:8px 2.5cm; border-bottom:1px solid #1e3050;">
+            <table style="width:100%; border-collapse:collapse;">
+                <tr>
+                    <td style="color:#8091a5; font-family:Consolas,monospace; font-size:6.5pt; letter-spacing:1.5pt; text-transform:uppercase;">
+                        MOTOR CTI &nbsp;&#124;&nbsp; INFORME DE INTELIGENCIA
+                    </td>
+                    <td style="text-align:right;">
+                        <span style="background:{{ tlp.hex }}; color:#ffffff; font-size:6.5pt; font-family:Consolas,monospace; font-weight:bold; padding:2px 10px; letter-spacing:2pt;">TLP:{{ tlp.nivel }}</span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Cuerpo principal -->
+        <div style="padding:2.8cm 2.5cm 0 2.5cm;">
+
+            <!-- Eyebrow rojo -->
+            <div style="color:#c0392b; font-size:7.5pt; font-family:Consolas,monospace; letter-spacing:3pt; text-transform:uppercase; margin-bottom:1cm;">
+                CYBER THREAT INTELLIGENCE &nbsp;&nbsp;//&nbsp;&nbsp; ATRIBUCIÓN AUTOMATIZADA
+            </div>
+
+            <!-- Descriptor de campaña (contexto antes del nombre) -->
+            <div style="color:#8091a5; font-size:9pt; font-family:Consolas,monospace; letter-spacing:1.5pt; text-transform:uppercase; margin-bottom:0.3cm;">
+                {{ intel.model | upper }} &nbsp;&mdash;&nbsp; {{ ataque.sector_victima | upper }} &nbsp;&mdash;&nbsp; {{ ataque.pais_victima | upper }}
+            </div>
+            <!-- Nombre del actor — el título real del informe -->
+            <div style="color:#ffffff; font-size:28pt; font-weight:bold; line-height:1.05; margin-bottom:0.4cm; font-family:Calibri,'Segoe UI',Arial,sans-serif;">
+                {{ analisis.grupo | grupo_display }}
+            </div>
+            <div style="color:#8091a5; font-size:10pt; font-family:Calibri,'Segoe UI',Arial,sans-serif; margin-bottom:0.9cm;">
+                Informe de Atribución de Amenazas &mdash; Diamond Model + MITRE ATT&amp;CK
+            </div>
+
+            <!-- Divisor rojo -->
+            <div style="width:3.5cm; height:3px; background:#c0392b; margin-bottom:1.6cm;"></div>
+
+            <!-- Cuadrícula de metadatos -->
+            <table style="width:100%; border-collapse:collapse; margin-bottom:1.8cm;">
+                <tr>
+                    <td style="width:22%; padding-right:1cm; vertical-align:top; border-left:1px solid #1e3050; padding-left:1cm;">
+                        <div style="color:#8091a5; font-family:Consolas,monospace; font-size:6.5pt; letter-spacing:1.5pt; text-transform:uppercase; margin-bottom:5px;">FECHA</div>
+                        <div style="color:#ffffff; font-size:8.5pt;">{{ fecha_generacion }}</div>
+                    </td>
+                    <td style="width:22%; padding-right:1cm; vertical-align:top; border-left:1px solid #1e3050; padding-left:1cm;">
+                        <div style="color:#8091a5; font-family:Consolas,monospace; font-size:6.5pt; letter-spacing:1.5pt; text-transform:uppercase; margin-bottom:5px;">CÓD. ADMIRALTY</div>
+                        <div style="color:#ffffff; font-size:12pt; font-weight:bold; font-family:Consolas,monospace;">{{ admiralty.codigo }}</div>
+                    </td>
+                    <td style="width:34%; vertical-align:top; border-left:1px solid #1e3050; padding-left:1cm;">
+                        <div style="color:#8091a5; font-family:Consolas,monospace; font-size:6.5pt; letter-spacing:1.5pt; text-transform:uppercase; margin-bottom:5px;">METODOLOGÍA</div>
+                        <div style="color:#ffffff; font-size:8pt;">Diamond Model</div>
+                        <div style="color:#8091a5; font-size:7.5pt;">MITRE ATT&amp;CK + Kill Chain</div>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- Panel confianza + severidad -->
+            <table style="width:100%; border-collapse:collapse; border-top:1px solid #1e3050; padding-top:1cm;">
+                <tr>
+                    <td style="width:50%; padding-top:1cm; padding-right:1.5cm; vertical-align:top; border-right:1px solid #1e3050;">
+                        <div style="color:#8091a5; font-family:Consolas,monospace; font-size:6pt; letter-spacing:1.5pt; text-transform:uppercase; margin-bottom:8px;">CONFIANZA DE ATRIBUCIÓN</div>
+                        <div style="color:#ffffff; font-size:30pt; font-weight:bold; font-family:Consolas,monospace; line-height:1.0; margin-bottom:3px;">{{ analisis.confianza }}</div>
+                        <div style="color:#c8d4e0; font-family:Consolas,monospace; font-size:8.5pt; font-weight:bold; letter-spacing:1pt; margin-bottom:5px;">{{ analisis.confianza_nivel | upper }}</div>
+                        <div style="color:#8091a5; font-size:8pt; font-family:Consolas,monospace;">{{ analisis.malware }}</div>
+                    </td>
+                    <td style="width:50%; padding-top:1cm; padding-left:1.5cm; vertical-align:top;">
+                        <div style="color:#8091a5; font-family:Consolas,monospace; font-size:6pt; letter-spacing:1.5pt; text-transform:uppercase; margin-bottom:10px;">NIVEL DE AMENAZA</div>
+                        <div style="background:{{ sev_col }}; color:#ffffff; font-size:20pt; font-weight:bold; padding:8px 20px; font-family:Consolas,monospace; letter-spacing:3pt; display:inline-block;">{{ sev_lbl }}</div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+
+    </div><!-- ═══════════════ TABLA DE CONTENIDOS ═══════════════ -->
+    <div class="seccion" id="indice">
+        <table style="width:100%; border-collapse:collapse; margin-bottom:8px;">
+            <tr>
+                <td style="width:6px; background:#1e3a54; padding:0; font-size:1pt;">&nbsp;</td>
+                <td style="background:#0d1b2a; padding:8px 14px;">
+                    <span style="color:#ffffff; font-size:13pt; font-weight:bold; letter-spacing:3pt; text-transform:uppercase; font-family:Consolas,monospace;">
+                        ÍNDICE DE CONTENIDOS
+                    </span>
+                    <span style="color:#8091a5; font-size:7.5pt; font-family:Consolas,monospace; margin-left:14pt;">
+                        // TABLE OF CONTENTS
+                    </span>
+                </td>
+            </tr>
+        </table>
+        <table style="width:100%; border-collapse:collapse; font-size:9pt;">
+            <tr style="border-bottom:1px solid #d0d8e4;">
+                <td style="padding:6px 10px; font-weight:bold; color:#0d1b2a; width:12%;"><a href="#sec1" style="color:#0d1b2a; text-decoration:none;">1</a></td>
+                <td style="padding:6px 10px; color:#1e293b;"><a href="#sec1" style="color:#1e293b; text-decoration:none;">Resumen Ejecutivo (BLUF)</a></td>
+                <td style="padding:6px 10px; color:#8091a5; font-family:Consolas,monospace; font-size:8pt; text-align:right;">Bottom Line Up Front · Hipótesis PIR</td>
+            </tr>
+            <tr style="border-bottom:1px solid #d0d8e4; background:#f8fafc;">
+                <td style="padding:6px 10px; font-weight:bold; color:#0d1b2a;"><a href="#sec2" style="color:#0d1b2a; text-decoration:none;">2</a></td>
+                <td style="padding:6px 10px; color:#1e293b;"><a href="#sec2" style="color:#1e293b; text-decoration:none;">Dashboard Ejecutivo</a></td>
+                <td style="padding:6px 10px; color:#8091a5; font-family:Consolas,monospace; font-size:8pt; text-align:right;">KPIs · Scoring Diamond Model · Kill Chain · CVEs</td>
+            </tr>
+            <tr style="border-bottom:1px solid #d0d8e4;">
+                <td style="padding:6px 10px; font-weight:bold; color:#0d1b2a;"><a href="#sec3" style="color:#0d1b2a; text-decoration:none;">3</a></td>
+                <td style="padding:6px 10px; color:#1e293b;"><a href="#sec3" style="color:#1e293b; text-decoration:none;">Perfil del Actor de Amenaza</a></td>
+                <td style="padding:6px 10px; color:#8091a5; font-family:Consolas,monospace; font-size:8pt; text-align:right;">Atribución · ACH · Modelo operativo</td>
+            </tr>
+            <tr style="border-bottom:1px solid #d0d8e4; background:#f8fafc;">
+                <td style="padding:6px 10px; font-weight:bold; color:#0d1b2a;"><a href="#sec4" style="color:#0d1b2a; text-decoration:none;">4</a></td>
+                <td style="padding:6px 10px; color:#1e293b;"><a href="#sec4" style="color:#1e293b; text-decoration:none;">Análisis del Modelo del Diamante</a></td>
+                <td style="padding:6px 10px; color:#8091a5; font-family:Consolas,monospace; font-size:8pt; text-align:right;">Adversario · Víctima · Capacidad · Infraestructura</td>
+            </tr>
+            <tr style="border-bottom:1px solid #d0d8e4;">
+                <td style="padding:6px 10px; font-weight:bold; color:#0d1b2a;"><a href="#sec5" style="color:#0d1b2a; text-decoration:none;">5</a></td>
+                <td style="padding:6px 10px; color:#1e293b;"><a href="#sec5" style="color:#1e293b; text-decoration:none;">Arsenal del Actor</a></td>
+                <td style="padding:6px 10px; color:#8091a5; font-family:Consolas,monospace; font-size:8pt; text-align:right;">Herramientas · TTPs · MITRE ATT&amp;CK</td>
+            </tr>
+            <tr style="border-bottom:1px solid #d0d8e4; background:#f8fafc;">
+                <td style="padding:6px 10px; font-weight:bold; color:#0d1b2a;"><a href="#sec6" style="color:#0d1b2a; text-decoration:none;">6</a></td>
+                <td style="padding:6px 10px; color:#1e293b;"><a href="#sec6" style="color:#1e293b; text-decoration:none;">Indicadores de Compromiso (IoCs)</a></td>
+                <td style="padding:6px 10px; color:#8091a5; font-family:Consolas,monospace; font-size:8pt; text-align:right;">IP · Dominio · Hash · OSINT · CVEs</td>
+            </tr>
+            <tr style="border-bottom:1px solid #d0d8e4;">
+                <td style="padding:6px 10px; font-weight:bold; color:#0d1b2a;"><a href="#sec7" style="color:#0d1b2a; text-decoration:none;">7</a></td>
+                <td style="padding:6px 10px; color:#1e293b;"><a href="#sec7" style="color:#1e293b; text-decoration:none;">Detalles de la Operación</a></td>
+                <td style="padding:6px 10px; color:#8091a5; font-family:Consolas,monospace; font-size:8pt; text-align:right;">Cadena de evidencias · Regulatorio NIS2/GDPR</td>
+            </tr>
+            <tr style="border-bottom:1px solid #d0d8e4; background:#f8fafc;">
+                <td style="padding:6px 10px; font-weight:bold; color:#0d1b2a;"><a href="#sec8" style="color:#0d1b2a; text-decoration:none;">8</a></td>
+                <td style="padding:6px 10px; color:#1e293b;"><a href="#sec8" style="color:#1e293b; text-decoration:none;">Recomendaciones de Mitigación</a></td>
+                <td style="padding:6px 10px; color:#8091a5; font-family:Consolas,monospace; font-size:8pt; text-align:right;">Plan temporal · Remediación por horizonte · NIS2/GDPR</td>
+            </tr>
+            <tr style="border-bottom:1px solid #d0d8e4;">
+                <td style="padding:6px 10px; font-weight:bold; color:#0d1b2a;"><a href="#sec9" style="color:#0d1b2a; text-decoration:none;">9</a></td>
+                <td style="padding:6px 10px; color:#1e293b;"><a href="#sec9" style="color:#1e293b; text-decoration:none;">Reglas de Detección</a></td>
+                <td style="padding:6px 10px; color:#8091a5; font-family:Consolas,monospace; font-size:8pt; text-align:right;">Sigma (SIEM) · YARA (EDR/AV)</td>
+            </tr>
+            <tr style="border-bottom:1px solid #d0d8e4; background:#f8fafc;">
+                <td style="padding:6px 10px; font-weight:bold; color:#0d1b2a;"><a href="#sec10" style="color:#0d1b2a; text-decoration:none;">10</a></td>
+                <td style="padding:6px 10px; color:#1e293b;"><a href="#sec10" style="color:#1e293b; text-decoration:none;">Valoración del Analista</a></td>
+                <td style="padding:6px 10px; color:#8091a5; font-family:Consolas,monospace; font-size:8pt; text-align:right;">Narrativa CTI · Conclusiones</td>
+            </tr>
+            <tr style="border-bottom:2px solid #0d1b2a;">
+                <td style="padding:6px 10px; font-weight:bold; color:#455060;"><a href="#secA" style="color:#455060; text-decoration:none;">Anexo A–B</a></td>
+                <td style="padding:6px 10px; color:#455060;"><a href="#secA" style="color:#455060; text-decoration:none;">Leyenda de Estándares CTI</a></td>
+                <td style="padding:6px 10px; color:#8091a5; font-family:Consolas,monospace; font-size:8pt; text-align:right;">Código Admiralty · TLP · Diamond · Kill Chain</td>
+            </tr>
+            {% if ioc_export %}
+            <tr style="border-bottom:2px solid #0d1b2a;">
+                <td style="padding:6px 10px; font-weight:bold; color:#c0392b;"><a href="#secC" style="color:#c0392b; text-decoration:none;">Anexo C</a></td>
+                <td style="padding:6px 10px; color:#455060;"><a href="#secC" style="color:#455060; text-decoration:none;">Inventario de IoCs de Campaña</a></td>
+                <td style="padding:6px 10px; color:#8091a5; font-family:Consolas,monospace; font-size:8pt; text-align:right;">{{ ioc_export.total }} indicadores · CSV Export · MISP/OpenCTI</td>
+            </tr>
+            {% endif %}
+        </table>
+        <p style="font-size:7.5pt; color:#8091a5; margin-top:8px; font-style:italic;">
+            Informe generado automáticamente por el Motor CTI — TFM. Clasificación: TLP:{{ tlp.nivel }}
+        </p>
+    </div>
+
+    <!-- ═══════════════ 1. BLUF ═══════════════ -->
+    <div class="seccion">
+        <div class="h2" id="sec1">1.&nbsp;&nbsp;Resumen Ejecutivo (BLUF)</div>
+
+        {# ── PIRs múltiples (si disponibles) o PIR único como fallback ── #}
+        {% if pirs %}
+        {% for p in pirs %}
+        <div class="quote" {% if not loop.first %}style="margin-top:4px;"{% endif %}>
+            <strong>PIR-{{ loop.index }}:</strong> <em>{{ p }}</em>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="quote">
+            <strong>PIR:</strong> <em>{{ pir }}</em>
+        </div>
+        {% endif %}
+        <div class="box">
+            <p>
+                <strong>Actor Atribuido:</strong> {{ analisis.grupo | grupo_display }} &nbsp;&bull;&nbsp;
+                <strong>Confianza:</strong> {{ analisis.confianza }} &mdash; {{ analisis.confianza_nivel }} ({{ sev_lbl }}) &nbsp;&bull;&nbsp;
+                <strong>Modelo:</strong> {{ intel.model }}
+            </p>
+            <p style="margin-top:10px;">
+                Se ha detectado una actividad maliciosa atribuida con un nivel de confianza de
+                <strong>{{ analisis.confianza }}</strong> al actor de amenaza <strong>{{ analisis.grupo | grupo_display }}</strong>,
+                con origen en la dirección IP <strong>{{ ataque.ip_origen }}</strong>
+                (dominio asociado: <em>{{ ataque.dominio }}</em>).
+                El vector de acceso inicial identificado corresponde a la técnica MITRE
+                <strong>{{ (ataque.tacticas_secundarias[0] if ataque.tacticas_secundarias else "N/D") | mitre }}</strong>.
+            </p>
+            <p style="margin-top:8px; font-size:9.5pt; color:#3c4654;">
+                {{ narrativa_bluf }}
+            </p>
+        </div>
+        {% if analisis.atribucion_ambigua %}
+        <div style="margin-top:8px; background:#fff8e1; border-left:4px solid #e67e22; padding:7px 12px; font-size:8.5pt; color:#7d3c00; font-family:Consolas,monospace;">
+            <strong>&#9888; ATRIBUCIÓN AMBIGUA</strong> &mdash; La diferencia de puntuación entre H1 y H2 es inferior al 15%. Véanse las hipótesis alternativas en la sección ACH.
+        </div>
+        {% endif %}
+    </div>
+    <!-- ═══════════════ §2 DASHBOARD EJECUTIVO ═══════════════ -->
+    <div class="seccion" id="sec2">
+
+        {# ── Cómputo de métricas CVE por severidad ── #}
+        {% set cves_crit  = cves | selectattr('severidad', 'equalto', 'CRÍTICA') | list | length %}
+        {% set cves_high  = cves | selectattr('severidad', 'equalto', 'ALTA')    | list | length %}
+        {% set cves_med   = cves | selectattr('severidad', 'equalto', 'MEDIA')   | list | length %}
+        {% set cves_total = cves | length %}
+        {% set cves_max   = [cves_crit, cves_high, cves_med, 1] | max %}
+
+        {# ── Anchos de barras Diamond Model (mín. 3 % para que el relleno sea visible) ── #}
+        {% set bw_ttp = analisis.scores_eje.ttp.pct         if analisis.scores_eje.ttp.pct > 3         else 3 %}
+        {% set bw_mal = analisis.scores_eje.malware.pct     if analisis.scores_eje.malware.pct > 3     else 3 %}
+        {% set bw_inf = analisis.scores_eje.infra.pct       if analisis.scores_eje.infra.pct > 3       else 3 %}
+        {% set bw_vic = analisis.scores_eje.victimologia.pct if analisis.scores_eje.victimologia.pct > 3 else 3 %}
+
+        {# ── Anchos de barras CVE (normalizados) ── #}
+        {% set bw_crit = (cves_crit * 100 // cves_max) if cves_max > 0 else 0 %}
+        {% set bw_high = (cves_high * 100 // cves_max) if cves_max > 0 else 0 %}
+        {% set bw_med  = (cves_med  * 100 // cves_max) if cves_max > 0 else 0 %}
+
+        <!-- ── Cabecera dashboard ── -->
+        <table style="width:100%; border-collapse:collapse; margin-bottom:12px;">
+            <tr>
+                <td style="width:8px; background:#1e3a54; padding:0; font-size:1pt;">&nbsp;</td>
+                <td style="background:#0d1b2a; padding:9px 14px;">
+                    <span style="color:#ffffff; font-size:13pt; font-weight:bold; letter-spacing:3pt; text-transform:uppercase; font-family:Consolas,monospace;">
+                        2.&nbsp;&nbsp;DASHBOARD EJECUTIVO
+                    </span>
+                    <span style="color:#8091a5; font-size:7.5pt; font-family:Consolas,monospace; margin-left:14pt;">
+                        // INTEL SUMMARY
+                    </span>
+                </td>
+                <td style="background:#0d1b2a; padding:9px 14px; text-align:right; font-size:7pt; color:#8091a5; font-family:Consolas,monospace; white-space:nowrap;">
+                    {{ fecha_generacion }}
+                </td>
+            </tr>
+        </table>
+
+        <!-- ── Fila KPI (4 readouts) ── -->
+        <table style="width:100%; border-collapse:collapse; margin-bottom:10px;">
+            <tr>
+                <!-- KPI 1: Confianza -->
+                <td style="width:25%; border:1px solid #c8d4e0; border-top:3px solid #0d1b2a; padding:0; vertical-align:top;">
+                    <div style="background:#0d1b2a; padding:4px 9px;">
+                        <span style="font-size:6.5pt; color:#8091a5; font-family:Consolas,monospace; text-transform:uppercase; letter-spacing:1pt;">CONFIANZA ATRIB.</span>
+                    </div>
+                    <div style="padding:10px 9px; text-align:center;">
+                        <div style="font-size:20pt; font-weight:bold; line-height:1.1; color:#0d1b2a; font-family:Consolas,monospace;">{{ analisis.confianza }}</div>
+                        <div style="font-size:7pt; font-weight:bold; color:#1e3a54; margin-top:2px; text-transform:uppercase; letter-spacing:0.5pt; font-family:Consolas,monospace;">{{ analisis.confianza_nivel }}</div>
+                        <div style="font-size:7pt; color:#8091a5; margin-top:2px; text-transform:uppercase; letter-spacing:0.5pt;">/ 100 puntos</div>
+                    </div>
+                </td>
+                <!-- KPI 2: Severidad (dominante) -->
+                <td style="width:25%; border:1px solid #c8d4e0; border-top:3px solid {{ sev_col }}; padding:0; vertical-align:top; background:#ffffff;">
+                    <div style="background:#0d1b2a; padding:4px 9px;">
+                        <span style="font-size:6.5pt; color:#8091a5; font-family:Consolas,monospace; text-transform:uppercase; letter-spacing:1pt;">NIVEL AMENAZA</span>
+                    </div>
+                    <div style="padding:10px 9px; text-align:center;">
+                        <div style="display:inline-block; background:{{ sev_col }}; color:#ffffff; font-size:15pt; font-weight:bold; padding:5px 14px; letter-spacing:2pt; font-family:Consolas,monospace;">{{ sev_lbl }}</div>
+                    </div>
+                </td>
+                <!-- KPI 3: Días Activo -->
+                <td style="width:25%; border:1px solid #c8d4e0; border-top:3px solid #0d1b2a; padding:0; vertical-align:top;">
+                    <div style="background:#0d1b2a; padding:4px 9px;">
+                        <span style="font-size:6.5pt; color:#8091a5; font-family:Consolas,monospace; text-transform:uppercase; letter-spacing:1pt;">DÍAS ACTIVO</span>
+                    </div>
+                    <div style="padding:10px 9px; text-align:center;">
+                        {% if dias_activo %}
+                        <div style="font-size:20pt; font-weight:bold; line-height:1.1; color:#0d1b2a; font-family:Consolas,monospace;">{{ dias_activo }}</div>
+                        <div style="font-size:7pt; color:#8091a5; margin-top:3px; text-transform:uppercase; letter-spacing:0.5pt;">desde {{ intel.firstseen }}</div>
+                        {% else %}
+                        <div style="font-size:10pt; font-weight:bold; line-height:1.3; color:#0d1b2a;">{{ intel.firstseen }}</div>
+                        <div style="font-size:7pt; color:#8091a5; margin-top:3px;">Primera actividad</div>
+                        {% endif %}
+                    </div>
+                </td>
+                <!-- KPI 4: Kill Chain -->
+                <td style="width:25%; border:1px solid #c8d4e0; border-top:3px solid #0d1b2a; padding:0; vertical-align:top;">
+                    <div style="background:#0d1b2a; padding:4px 9px;">
+                        <span style="font-size:6.5pt; color:#8091a5; font-family:Consolas,monospace; text-transform:uppercase; letter-spacing:1pt;">KILL CHAIN COB.</span>
+                    </div>
+                    <div style="padding:10px 9px; text-align:center;">
+                        <div style="font-size:20pt; font-weight:bold; line-height:1.1; color:#0d1b2a; font-family:Consolas,monospace;">{{ kill_chain.cobertura_pct }}%</div>
+                        <div style="font-size:7pt; color:#8091a5; margin-top:3px; text-transform:uppercase; letter-spacing:0.5pt;">{{ kill_chain.fases_activas | length }}/7 FASES</div>
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+        <!-- ── Sección media: Diamond Model + Kill Chain ── -->
+        <table style="width:100%; border-collapse:collapse; margin-bottom:10px;">
+            <tr>
+                <!-- Diamond Model bars (100 %) -->
+                <td style="width:100%; vertical-align:top; padding-right:0;">
+                    <table style="width:100%; border-collapse:collapse; margin-bottom:0;">
+                        <tr>
+                            <td style="width:4px; background:#1e3a54; padding:0; font-size:1pt;">&nbsp;</td>
+                            <td style="background:#0d1b2a; color:#c8d4e0; padding:5px 10px; font-size:7pt;
+                                       font-family:Consolas,monospace; font-weight:bold; text-transform:uppercase; letter-spacing:1.5pt;">
+                                SCORING // DIAMOND MODEL
+                            </td>
+                        </tr>
+                    </table>
+                    <table style="width:100%; border-collapse:collapse; border:1px solid #d0d8e4;">
+                        <tr>
+                            <th style="background:#0d1b2a; color:#c8d4e0; font-size:7pt; padding:5px 8px; text-align:left; width:32%; letter-spacing:1pt; font-family:Consolas,monospace;">VÉRTICE DIAMOND MODEL</th>
+                            <th style="background:#0d1b2a; color:#c8d4e0; font-size:7pt; padding:5px 8px; text-align:left; letter-spacing:1pt; font-family:Consolas,monospace;">PUNTUACIÓN OBTENIDA</th>
+                            <th style="background:#0d1b2a; color:#c8d4e0; font-size:7pt; padding:5px 8px; text-align:right; width:18%; letter-spacing:1pt; font-family:Consolas,monospace;">PTS/MÁX</th>
+                        </tr>
+                        <!-- TTP / ATT&CK — navy -->
+                        <tr>
+                            <td style="padding:6px 8px; font-size:8pt; font-weight:bold; border-bottom:1px solid #e9ecef; border-left:3px solid #1a3a5c;">Capacidades <span style="font-weight:normal;color:#8091a5;">(TTP/ATT&amp;CK)</span></td>
+                            <td style="padding:5px 8px; border-bottom:1px solid #e9ecef;">
+                                <table style="width:100%; border-collapse:collapse;">
+                                    <tr>
+                                        <td style="width:{{ bw_ttp }}%; background:#1a3a5c; height:10px; line-height:10px; font-size:1pt; padding:0;">&nbsp;</td>
+                                        {% if bw_ttp < 100 %}<td style="background:#e9ecef; height:10px; line-height:10px; font-size:1pt; padding:0;">&nbsp;</td>{% endif %}
+                                    </tr>
+                                </table>
+                            </td>
+                            <td style="padding:5px 8px; font-size:8.5pt; font-weight:bold; text-align:right; color:#1a3a5c; border-bottom:1px solid #e9ecef;">
+                                {{ analisis.scores_eje.ttp.pts }}/40
+                            </td>
+                        </tr>
+                        <!-- Malware / Herramientas — navy -->
+                        <tr>
+                            <td style="padding:6px 8px; font-size:8pt; font-weight:bold; border-bottom:1px solid #e9ecef; border-left:3px solid #1a3a5c;">Capacidades <span style="font-weight:normal;color:#8091a5;">(Malware/Herram.)</span></td>
+                            <td style="padding:5px 8px; border-bottom:1px solid #e9ecef;">
+                                <table style="width:100%; border-collapse:collapse;">
+                                    <tr>
+                                        <td style="width:{{ bw_mal }}%; background:#1a3a5c; height:10px; line-height:10px; font-size:1pt; padding:0;">&nbsp;</td>
+                                        {% if bw_mal < 100 %}<td style="background:#e9ecef; height:10px; line-height:10px; font-size:1pt; padding:0;">&nbsp;</td>{% endif %}
+                                    </tr>
+                                </table>
+                            </td>
+                            <td style="padding:5px 8px; font-size:8.5pt; font-weight:bold; text-align:right; color:#1a3a5c; border-bottom:1px solid #e9ecef;">
+                                {{ analisis.scores_eje.malware.pts }}/25
+                            </td>
+                        </tr>
+                        <!-- Infraestructura — teal -->
+                        <tr>
+                            <td style="padding:6px 8px; font-size:8pt; font-weight:bold; border-bottom:1px solid #e9ecef; border-left:3px solid #1a6b6b;">Infraestructura <span style="font-weight:normal;color:#8091a5;">(IP/Dominio/DNS)</span></td>
+                            <td style="padding:5px 8px; border-bottom:1px solid #e9ecef;">
+                                <table style="width:100%; border-collapse:collapse;">
+                                    <tr>
+                                        <td style="width:{{ bw_inf }}%; background:#1a6b6b; height:10px; line-height:10px; font-size:1pt; padding:0;">&nbsp;</td>
+                                        {% if bw_inf < 100 %}<td style="background:#e9ecef; height:10px; line-height:10px; font-size:1pt; padding:0;">&nbsp;</td>{% endif %}
+                                    </tr>
+                                </table>
+                            </td>
+                            <td style="padding:5px 8px; font-size:8.5pt; font-weight:bold; text-align:right; color:#1a6b6b; border-bottom:1px solid #e9ecef;">
+                                {{ analisis.scores_eje.infra.pts }}/20
+                            </td>
+                        </tr>
+                        <!-- Victimología — amber -->
+                        <tr>
+                            <td style="padding:6px 8px; font-size:8pt; font-weight:bold; border-left:3px solid #b8600e;">Víctima <span style="font-weight:normal;color:#8091a5;">(Sector/País)</span></td>
+                            <td style="padding:5px 8px;">
+                                <table style="width:100%; border-collapse:collapse;">
+                                    <tr>
+                                        <td style="width:{{ bw_vic }}%; background:#b8600e; height:10px; line-height:10px; font-size:1pt; padding:0;">&nbsp;</td>
+                                        {% if bw_vic < 100 %}<td style="background:#e9ecef; height:10px; line-height:10px; font-size:1pt; padding:0;">&nbsp;</td>{% endif %}
+                                    </tr>
+                                </table>
+                            </td>
+                            <td style="padding:5px 8px; font-size:8.5pt; font-weight:bold; text-align:right; color:#b8600e;">
+                                {{ analisis.scores_eje.victimologia.pts }}/15
+                            </td>
+                        </tr>
+                    </table>
+                    <!-- Total -->
+                    <table style="width:100%; border-collapse:collapse; margin-top:3px;">
+                        <tr>
+                            <td style="border:1px solid #0d1b2a; padding:6px 10px; background:#0d1b2a; font-size:7pt; font-weight:bold; width:55%; color:#8091a5; font-family:Consolas,monospace; letter-spacing:1pt; text-transform:uppercase;">
+                                PUNTUACIÓN TOTAL
+                            </td>
+                            <td style="border:1px solid #0d1b2a; border-left:2px solid #1e3a54; padding:6px 10px; background:#0d1b2a;
+                                       font-size:13pt; font-weight:bold; text-align:right; color:{{ sev_col }}; font-family:Consolas,monospace;">
+                                {{ conf_pct }}/100
+                            </td>
+                        </tr>
+                    </table>
+                    <!-- GA-1: justificación de pesos — Pirámide del Dolor (Bianco, 2013) -->
+                    <p style="font-size:7pt; color:#8091a5; margin-top:5px; line-height:1.4; font-style:italic;">
+                        Ponderación derivada de la <strong style="color:#455060;">Pirámide del Dolor</strong> (Bianco, 2013):
+                        mayor peso al indicador más costoso de cambiar para el adversario.
+                        TTP/ATT&amp;CK (40 pts) &gt; Malware/Herramientas (25) &gt; Infraestructura (20) &gt; Victimología (15).
+                        {% if analisis.osint_bonus %}
+                        &bull; <strong style="color:#1a6b6b;">OSINT:</strong> {{ analisis.osint_bonus }}
+                        {% endif %}
+                    </p>
+                </td>
+
+            </tr>
+        </table>
+
+        <!-- ── Sección inferior: CVEs + Resumen del actor ── -->
+        <table style="width:100%; border-collapse:collapse;">
+            <tr>
+                <!-- CVE breakdown (55 %) -->
+                <td style="width:55%; vertical-align:top; padding-right:6px;">
+                    <table style="width:100%; border-collapse:collapse; margin-bottom:0;">
+                        <tr>
+                            <td style="width:4px; background:#1e3a54; padding:0; font-size:1pt;">&nbsp;</td>
+                            <td style="background:#0d1b2a; color:#c8d4e0; padding:5px 10px; font-size:7pt;
+                                       font-family:Consolas,monospace; font-weight:bold; text-transform:uppercase; letter-spacing:1.5pt;">
+                                CVEs EXPLOTADOS &nbsp;&#124;&nbsp; {{ cves_total }} VULN.
+                            </td>
+                        </tr>
+                    </table>
+                    {% if cves_total > 0 %}
+                    <table style="width:100%; border-collapse:collapse; border:1px solid #d9dee3;">
+                        <!-- CRÍTICA -->
+                        <tr>
+                            <td style="width:20%; padding:6px 8px; font-size:8pt; font-weight:bold; color:#b32d2d; border-bottom:1px solid #e9ecef;">CR&Iacute;TICA</td>
+                            <td style="padding:5px 8px; border-bottom:1px solid #e9ecef;">
+                                <table style="width:100%; border-collapse:collapse;">
+                                    <tr>
+                                        {% if cves_crit > 0 %}<td style="width:{{ bw_crit }}%; background:#b32d2d; height:10px; line-height:10px; font-size:1pt; padding:0;">&nbsp;</td>{% endif %}
+                                        {% if bw_crit < 100 %}<td style="background:#e9ecef; height:10px; line-height:10px; font-size:1pt; padding:0;">&nbsp;</td>{% endif %}
+                                    </tr>
+                                </table>
+                            </td>
+                            <td style="width:12%; padding:5px 8px; font-size:9pt; font-weight:bold; text-align:right; color:#b32d2d; border-bottom:1px solid #e9ecef;">{{ cves_crit }}</td>
+                        </tr>
+                        <!-- ALTA -->
+                        <tr>
+                            <td style="width:20%; padding:6px 8px; font-size:8pt; font-weight:bold; color:#d97706; border-bottom:1px solid #e9ecef;">ALTA</td>
+                            <td style="padding:5px 8px; border-bottom:1px solid #e9ecef;">
+                                <table style="width:100%; border-collapse:collapse;">
+                                    <tr>
+                                        {% if cves_high > 0 %}<td style="width:{{ bw_high }}%; background:#d97706; height:10px; line-height:10px; font-size:1pt; padding:0;">&nbsp;</td>{% endif %}
+                                        {% if bw_high < 100 %}<td style="background:#e9ecef; height:10px; line-height:10px; font-size:1pt; padding:0;">&nbsp;</td>{% endif %}
+                                    </tr>
+                                </table>
+                            </td>
+                            <td style="width:12%; padding:5px 8px; font-size:9pt; font-weight:bold; text-align:right; color:#d97706; border-bottom:1px solid #e9ecef;">{{ cves_high }}</td>
+                        </tr>
+                        <!-- MEDIA -->
+                        <tr>
+                            <td style="width:20%; padding:6px 8px; font-size:8pt; font-weight:bold; color:#b8901e;">MEDIA</td>
+                            <td style="padding:5px 8px;">
+                                <table style="width:100%; border-collapse:collapse;">
+                                    <tr>
+                                        {% if cves_med > 0 %}<td style="width:{{ bw_med }}%; background:#b8901e; height:10px; line-height:10px; font-size:1pt; padding:0;">&nbsp;</td>{% endif %}
+                                        {% if bw_med < 100 %}<td style="background:#e9ecef; height:10px; line-height:10px; font-size:1pt; padding:0;">&nbsp;</td>{% endif %}
+                                    </tr>
+                                </table>
+                            </td>
+                            <td style="width:12%; padding:5px 8px; font-size:9pt; font-weight:bold; text-align:right; color:#b8901e;">{{ cves_med }}</td>
+                        </tr>
+                    </table>
+                    {% else %}
+                    <div style="border:1px solid #d9dee3; padding:10px 12px; font-size:8.5pt; color:#9aa3ac; text-align:center;">
+                        Sin CVEs documentados para este actor en la base de conocimiento.
+                    </div>
+                    {% endif %}
+                </td>
+
+                <!-- Actor summary (45 %) -->
+                <td style="width:45%; vertical-align:top; padding-left:6px;">
+                    <table style="width:100%; border-collapse:collapse; margin-bottom:0;">
+                        <tr>
+                            <td style="width:4px; background:#1e3a54; padding:0; font-size:1pt;">&nbsp;</td>
+                            <td style="background:#0d1b2a; color:#c8d4e0; padding:5px 10px; font-size:7pt;
+                                       font-family:Consolas,monospace; font-weight:bold; text-transform:uppercase; letter-spacing:1.5pt;">
+                                ACTOR ATRIBUIDO
+                            </td>
+                        </tr>
+                    </table>
+                    <table style="width:100%; border-collapse:collapse; border:1px solid #d9dee3;">
+                        <tr>
+                            <td colspan="2" style="padding:8px 10px; background:#0d1b2a; text-align:center;">
+                                <span style="color:#ffffff; font-size:11pt; font-weight:bold; letter-spacing:1pt; font-family:Consolas,monospace;">{{ analisis.grupo | grupo_display }}</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width:44%; padding:5px 8px; font-size:7.5pt; color:#8091a5; border-bottom:1px solid #e9ecef; border-right:1px solid #e9ecef;">Malware</td>
+                            <td style="padding:5px 8px; font-size:8pt; font-weight:bold; border-bottom:1px solid #e9ecef;">{{ analisis.malware }}</td>
+                        </tr>
+                        <tr>
+                            <td style="width:44%; padding:5px 8px; font-size:7.5pt; color:#8091a5; border-bottom:1px solid #e9ecef; border-right:1px solid #e9ecef;">Modelo operativo</td>
+                            <td style="padding:5px 8px; font-size:7.5pt; border-bottom:1px solid #e9ecef;">{{ intel.model }}</td>
+                        </tr>
+                        <tr>
+                            <td style="width:44%; padding:5px 8px; font-size:7.5pt; color:#8091a5; border-bottom:1px solid #e9ecef; border-right:1px solid #e9ecef;">V&iacute;ctimas totales</td>
+                            <td style="padding:5px 8px; font-size:8.5pt; font-weight:bold; color:#b32d2d; border-bottom:1px solid #e9ecef;">{{ intel.victims_total }}</td>
+                        </tr>
+                        <tr>
+                            <td style="width:44%; padding:5px 8px; font-size:7.5pt; color:#8091a5; border-bottom:1px solid #e9ecef; border-right:1px solid #e9ecef;">Per&iacute;odo activo</td>
+                            <td style="padding:5px 8px; font-size:8pt; border-bottom:1px solid #e9ecef;">{{ intel.firstseen }} &ndash; {{ intel.lastseen }}</td>
+                        </tr>
+                        <tr>
+                            <td style="width:44%; padding:5px 8px; font-size:7.5pt; color:#8091a5; border-right:1px solid #e9ecef;">Rescate estimado</td>
+                            <td style="padding:5px 8px; font-size:7.5pt; font-weight:bold;">{{ intel.ransom_avg }}</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+
+        <!-- ── Acción inmediata (franja roja) ── -->
+        <table style="width:100%; border-collapse:collapse; margin-top:10px;">
+            <tr>
+                <td style="width:4px; background:#8b1a1a; padding:0; font-size:1pt;">&nbsp;</td>
+                <td style="background:#c0392b; padding:7px 12px; color:#ffffff; font-size:8pt; font-weight:bold; font-family:Consolas,monospace; letter-spacing:1pt; text-transform:uppercase; white-space:nowrap;">
+                    [!] ACCI&Oacute;N INMEDIATA
+                </td>
+                <td style="background:#c0392b; padding:7px 12px; color:#ffffff; font-size:8pt;">
+                    Bloquear
+                    <strong style="font-family:Consolas,monospace; font-size:8pt; background:rgba(0,0,0,0.2); padding:0 3px;">{{ ataque.ip_origen }}</strong>
+                    y
+                    <strong style="font-family:Consolas,monospace; font-size:8pt; background:rgba(0,0,0,0.2); padding:0 3px;">{{ ataque.dominio }}</strong>
+                    en FW perimetral. Hash EDR:
+                    <strong style="font-family:Consolas,monospace; font-size:7pt; background:rgba(0,0,0,0.2); padding:0 3px;">{{ ataque.hash_payload[:32] }}&hellip;</strong>
+                    &mdash; Sev: <strong>{{ sev_lbl }}</strong>
+                </td>
+            </tr>
+        </table>
+
+    </div>
+    <!-- ═══════════════ §3. PERFIL ═══════════════ -->
+    <div class="seccion">
+        <div class="h2" id="sec3">3.&nbsp;&nbsp;Perfil del Actor de Amenaza</div>
+        <table class="data">
+            <tr><td class="key">Nombre / Alias</td><td><strong>{{ analisis.grupo | grupo_display }}</strong></td></tr>
+            <tr class="even"><td class="key">Origen / Atribución</td><td>{{ analisis.grupo | grupo_origen }}</td></tr>
+            <tr><td class="key">Malware / Herramienta</td><td>{{ analisis.malware }}</td></tr>
+            <tr><td class="key">Modelo operativo</td><td>{{ intel.model }}</td></tr>
+            <tr class="even"><td class="key">Primera actividad documentada</td><td>{{ intel.firstseen }}</td></tr>
+            <tr><td class="key">Última actividad documentada</td><td>{{ intel.lastseen }}</td></tr>
+            <tr class="even"><td class="key">Víctimas totales conocidas</td><td>{{ intel.victims_total }}</td></tr>
+            <tr><td class="key">Rescate medio estimado</td><td>{{ intel.ransom_avg }}</td></tr>
+            <tr class="even"><td class="key">Negocia el rescate</td>
+                <td>{% if intel.has_negotiations %}<strong>Sí — negocia activamente</strong>{% else %}No — actor de espionaje{% endif %}</td>
+            </tr>
+        </table>
+
+        {# ── ACH: Análisis de Hipótesis Competidoras (top-3) ── #}
+        {% if analisis.hipotesis and analisis.hipotesis | length > 1 %}
+        <div class="h3" style="margin-top:18px;">Análisis de Hipótesis Competidoras (ACH)</div>
+        <p class="lead">
+            Candidatos evaluados por el motor de atribución. La hipótesis H1 es la atribuida;
+            H2 y H3 se presentan para que el analista humano evalúe la solidez de la atribución
+            antes de distribuir el informe.
+        </p>
+        <table class="data compact">
+            <tr>
+                <th style="width:8%;">Hip.</th>
+                <th style="width:44%;">Actor</th>
+                <th style="width:12%;">Malware</th>
+                <th style="width:14%; text-align:center;">Score&nbsp;(/100)</th>
+                <th>Estado</th>
+            </tr>
+            {% for h in analisis.hipotesis %}
+            <tr style="{% if loop.first %}border-left:4px solid #1a3a5c;{% elif loop.index == 2 %}border-left:4px solid #b8600e;{% else %}border-left:4px solid #8091a5; color:#9aa3ac;{% endif %}">
+                <td class="key" style="width:8%; {% if loop.index > 2 %}color:#9aa3ac;{% endif %}">H{{ loop.index }}</td>
+                <td style="{% if loop.index > 2 %}color:#9aa3ac;{% endif %}">{% if loop.first %}<strong>{{ h.grupo | grupo_display }}</strong>{% else %}{{ h.grupo | grupo_display }}{% endif %}</td>
+                <td style="font-size:8.5pt; {% if loop.index > 2 %}color:#9aa3ac;{% endif %}">{{ h.malware }}</td>
+                <td style="text-align:center; font-variant-numeric:tabular-nums; {% if loop.index > 2 %}color:#9aa3ac;{% endif %}">
+                    {{ h.puntos }}
+                    {% if loop.first %}&nbsp;<span style="font-size:7.5pt; color:#555f6a;">({{ analisis.confianza }})</span>{% endif %}
+                </td>
+                <td>
+                    {% if loop.first %}
+                        <span style="font-family:Consolas,monospace; font-size:8pt; font-weight:bold; color:#1a3a5c; letter-spacing:0.5pt;">ATRIBUIDO</span>
+                    {% elif loop.index == 2 %}
+                        <span style="font-family:Consolas,monospace; font-size:8pt; color:#b8600e; letter-spacing:0.5pt;">ALTERNATIVA</span>
+                    {% else %}
+                        <span style="font-family:Consolas,monospace; font-size:8pt; color:#9aa3ac; letter-spacing:0.5pt;">DESCARTADA</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% endif %}
+    </div>
+    <!-- ═══════════════ 3. MODELO DEL DIAMANTE ═══════════════ -->
+    <div class="seccion">
+        <div class="h2" id="sec4">4.&nbsp;&nbsp;Análisis del Modelo del Diamante</div>
+        <p class="lead">
+            Representación gráfica del evento de intrusión según el
+            <em>Diamond Model of Intrusion Analysis</em>: los cuatro rasgos nucleares
+            &mdash;Adversario, Capacidad, Infraestructura y Víctima&mdash; conectados por
+            las aristas que expresan la relación entre ellos (<em>desarrolla, usa, explota,
+            conecta con</em> y <em>desplegada vía</em>).
+        </p>
+        <div class="diagrama">
+            <img src="{{ diamante(analisis, ataque, intel) }}" width="530" class="diagrama-img" alt="Modelo del Diamante" />
+            <p class="figura">Figura 1. Modelo del Diamante de la intrusión analizada.</p>
+        </div>
+        <table class="diamond">
+            <tr>
+                <td>
+                    <div class="q-title">Adversario</div>
+                    <div class="q-body">
+                        <p><strong>Actor Atribuido:</strong> {{ analisis.grupo | grupo_display }}</p>
+                        <p><strong>Confianza:</strong> {{ analisis.confianza }} &mdash; {{ analisis.confianza_nivel }}</p>
+                        <p><strong>Modelo:</strong> {{ intel.model }}</p>
+                        <p><strong>Activo desde:</strong> {{ intel.firstseen }}</p>
+                        <p style="font-size:7pt; color:#8091a5; font-style:italic; margin-top:4px; border-top:1px solid #d0d8e4; padding-top:3px;">
+                            El vértice Adversario se resuelve por correlación de los otros tres vértices; no es entrada del scoring sino su conclusión.
+                        </p>
+                    </div>
+                </td>
+                <td>
+                    <div class="q-title">Víctima</div>
+                    <div class="q-body">
+                        <p><strong>Sector Objetivo:</strong> {{ ataque.sector_victima }}</p>
+                        <p><strong>País Objetivo:</strong> {{ ataque.pais_victima }}</p>
+                        <p><strong>Hostname comprometido:</strong> <span class="mono">{{ ataque.hostname }}</span></p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="q-title">Infraestructura</div>
+                    <div class="q-body">
+                        <ul>
+                            <li><strong>IP Origen:</strong> <span class="mono">{{ ataque.ip_origen }}</span></li>
+                            <li><strong>Dominio C2:</strong> <span class="mono">{{ ataque.dominio }}</span></li>
+                            {% if ataque.passive_dns %}
+                            <li><strong>Passive DNS:</strong> <span class="mono">{{ ataque.passive_dns | join(', ') }}</span></li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                </td>
+                <td>
+                    <div class="q-title">Capacidad</div>
+                    <div class="q-body">
+                        <ul>
+                            <li><strong>Malware:</strong> {{ analisis.malware }}</li>
+                            <li><strong>Técnicas MITRE ATT&amp;CK detectadas:</strong>
+                                <ul>
+                                    {% for tecnica in analisis.tecnicas %}
+                                    <li>{{ tecnica | mitre }}</li>
+                                    {% endfor %}
+                                    {% if not analisis.tecnicas %}
+                                    <li><em>Sin técnicas secundarias detectadas</em></li>
+                                    {% endif %}
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+    <!-- ── Kill Chain como subsección del análisis de la intrusión ── -->
+    <div style="break-inside: avoid; page-break-inside: avoid;">
+    <div class="h3" style="margin-top:18px;">Cyber Kill Chain &mdash; Fases Cubiertas</div>
+    <p class="lead">
+        Mapeo a las 7 fases del Cyber Kill Chain (Lockheed Martin).
+        <span style="color:#c0392b; font-weight:bold;">&#9679;</span> Evidencia directa del incidente &nbsp;&nbsp;
+        <span style="color:#5b7fa6; font-weight:bold;">&#9671;</span> Capacidad documentada del actor (intel)
+    </p>
+    <!-- Pills de fases -->
+    <table class="kc-pills">
+        <tr>
+        {% for fase in kill_chain.fases %}
+            {% if fase.detectada %}
+            <td class="on">&#9679;<br/>{{ fase.abrev }}</td>
+            {% elif fase.activa %}
+            <td class="on" style="background:#5b7fa6; border-color:#4a6a8f;">&#9671;<br/>{{ fase.abrev }}</td>
+            {% else %}
+            <td class="off">&#9675;<br/>{{ fase.abrev }}</td>
+            {% endif %}
+        {% endfor %}
+        </tr>
+    </table>
+    <!-- Barra de cobertura -->
+    <table style="width:100%; border-collapse:collapse; margin-bottom:4px;">
+        <tr>
+            <td style="width:{{ kill_chain.cobertura_pct }}%; background:#c0392b; height:5px; padding:0; font-size:1pt;">&nbsp;</td>
+            {% if kill_chain.cobertura_pct < 100 %}<td style="background:#2d3a4f; height:5px; padding:0; font-size:1pt;">&nbsp;</td>{% endif %}
+        </tr>
+    </table>
+    <p style="font-size:7.5pt; color:#455060; text-align:right; margin:0 0 10px 0;">
+        <strong style="color:#1a2535;">{{ kill_chain.cobertura_pct }}%</strong> de cobertura &mdash;
+        {{ kill_chain.fases_activas | length }} de 7 fases identificadas
+    </p>
+    {% if kill_chain.fases_activas %}
+    <table class="data" style="font-size:8.5pt; margin-top:8px;">
+        <tr>
+            <th style="width:26%;">Fase Kill Chain</th>
+            <th style="width:8%; text-align:center;">Tipo</th>
+            <th>Evidencia / Herramientas documentadas</th>
+        </tr>
+        {% for fase in kill_chain.fases %}
+        {% if fase.activa %}
+        <tr {% if loop.index is even %}class="even"{% endif %}>
+            <td class="key" style="width:26%;">{{ fase.nombre }}</td>
+            <td style="width:8%; text-align:center;">
+                {% if fase.detectada %}
+                <span style="color:#c0392b; font-size:8pt; font-weight:bold;" title="Detectado en este incidente">IoC</span>
+                {% else %}
+                <span style="color:#5b7fa6; font-size:8pt; font-weight:bold;" title="Capacidad documentada del actor">Intel</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if fase.tecnicas %}
+                {{ fase.tecnicas | join(' &nbsp;|&nbsp; ') | mitre }}
+                {% endif %}
+                {% if fase.intel_tools %}
+                {% if fase.tecnicas %}<br/>{% endif %}
+                <span style="color:#5b7fa6; font-size:8pt; font-style:italic;">{{ fase.intel_tools | join(' &nbsp;&middot;&nbsp; ') }}</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endif %}
+        {% endfor %}
+    </table>
+    {% endif %}
+    </div><!-- end break-inside:avoid Kill Chain -->
+    </div><!-- end seccion Diamond Model -->
+    <!-- ═══════════════ 4. ARSENAL ═══════════════ -->
+    <div class="seccion">
+        <div class="h2" id="sec5">5.&nbsp;&nbsp;Arsenal del Actor — Herramientas y TTPs</div>
+        <p class="lead">
+            Herramientas y técnicas documentadas por fuentes de inteligencia de amenazas para este actor.
+            Fuente: {{ intel.get('_ttp_source', 'MITRE ATT&CK / Sophos / Mandiant / CISA') if intel is mapping else 'MITRE ATT&CK' }}.
+        </p>
+        {% if intel.tools %}
+        {% set has_desc = arsenal_narrativa and arsenal_narrativa.herramientas %}
+        <table class="data">
+            {% if has_desc %}
+            <tr>
+                <th style="width:22%;">Categoría</th>
+                <th style="width:26%;">Herramienta / Técnica</th>
+                <th>Uso documentado por el actor</th>
+            </tr>
+            {% else %}
+            <tr><th style="width:28%;">Categoría</th><th>Herramientas / Técnicas documentadas</th></tr>
+            {% endif %}
+            {% for categoria, items in intel.tools.items() %}
+            {% if has_desc %}
+                {% for tool in items %}
+                <tr {% if loop.index is even %}class="even"{% endif %}>
+                    {% if loop.first %}
+                    <td class="key" style="width:22%; vertical-align:top;" rowspan="{{ items | length }}">{{ categoria }}</td>
+                    {% endif %}
+                    <td style="width:26%; font-weight:bold; font-size:8.5pt;">{{ tool }}</td>
+                    <td style="font-size:8.5pt;">
+                        {% if arsenal_narrativa.herramientas.get(tool) %}
+                        {{ arsenal_narrativa.herramientas[tool] }}
+                        {% else %}
+                        <em style="color:#8091a5;">Sin descripción disponible.</em>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+            <tr {% if loop.index is even %}class="even"{% endif %}>
+                <td class="key" style="width:28%;">{{ categoria }}</td>
+                <td>{{ items | join(' &nbsp;&middot;&nbsp; ') }}</td>
+            </tr>
+            {% endif %}
+            {% endfor %}
+        </table>
+        {% endif %}
+    </div>
+    <!-- ═══════════════ 5. IoCs ═══════════════ -->
+    <div class="seccion">
+        <div class="h2" id="sec6">6.&nbsp;&nbsp;Indicadores de Compromiso (IoCs)</div>
+        <table class="data">
+            <tr>
+                <th style="width:18%;">Tipo</th>
+                <th style="width:38%;">Valor</th>
+                <th>Contexto + Enriquecimiento OSINT</th>
+            </tr>
+
+            <tr>
+                <td class="key" style="width:18%;">IP Origen<br/><span style="background:#d97706;color:#fff;font-size:6.5pt;padding:1px 5px;">C2</span></td>
+                <td class="mono">{{ ataque.ip_origen }}</td>
+                <td>
+                    IP que originó las peticiones HTTP/S maliciosas.
+                    {% if osint.ip %}
+                    <br/><span style="font-size:8.5pt; color:#2b2b2b;">
+                    {% if osint.ip.pais %}<strong>País:</strong> {{ osint.ip.pais }} ({{ osint.ip.pais_codigo }}){% endif %}
+                    {% if osint.ip.ciudad %} &nbsp;|&nbsp; <strong>Ciudad:</strong> {{ osint.ip.ciudad }}{% endif %}
+                    {% if osint.ip.asn %} &nbsp;|&nbsp; <strong>ASN:</strong> {{ osint.ip.asn }}{% endif %}
+                    {% if osint.ip.isp %} &nbsp;|&nbsp; <strong>ISP:</strong> {{ osint.ip.isp }}{% endif %}
+                    </span>
+                    {% if osint.ip.abuse_score is defined %}
+                    <br/><span style="font-size:8.5pt;"><strong>AbuseIPDB:</strong>
+                        {% if osint.ip.abuse_score > 0 %}{{ osint.ip.abuse_score }}/100{% if osint.ip.abuse_reportes %} ({{ osint.ip.abuse_reportes }} reportes{% if osint.ip.abuse_ultimo %}, último: {{ osint.ip.abuse_ultimo }}{% endif %}){% endif %}{% else %}Sin reportes{% endif %}
+                    </span>
+                    {% endif %}
+                    {% if osint.ip.otx_pulsos is defined and osint.ip.otx_pulsos > 0 %}
+                    <br/><span style="font-size:8.5pt;"><strong>OTX Pulsos:</strong> {{ osint.ip.otx_pulsos }} pulsos de amenaza activos</span>
+                    {% endif %}
+                    {% endif %}
+                </td>
+            </tr>
+
+            <tr class="even">
+                <td class="key" style="width:18%;">Dominio C2<br/><span style="background:#d97706;color:#fff;font-size:6.5pt;padding:1px 5px;">C2</span></td>
+                <td class="mono" style="font-size:8pt; word-break:break-all;">{{ ataque.dominio }}</td>
+                <td>
+                    Dominio de Comando y Control del atacante.
+                    {% if osint.dominio and osint.dominio.otx_pulsos is defined %}
+                    {% if osint.dominio.otx_pulsos > 0 %}
+                    <br/><span style="font-size:8.5pt;"><strong>OTX Pulsos:</strong> {{ osint.dominio.otx_pulsos }} pulsos activos</span>
+                    {% else %}
+                    <br/><span style="font-size:8.5pt; color:#8091a5;">Sin pulsos OTX registrados para este dominio.</span>
+                    {% endif %}
+                    {% endif %}
+                </td>
+            </tr>
+
+            {% set hlen = ataque.hash_payload | length %}
+            <tr>
+                <td class="key" style="width:18%;">Hash Payload<br/><span class="muted" style="font-size:7.5pt;">{% if hlen == 64 %}SHA256{% elif hlen == 32 %}MD5{% else %}Hash{% endif %}</span><br/><span style="background:#475569;color:#fff;font-size:6.5pt;padding:1px 5px;">Installation</span></td>
+                <td class="mono" style="font-size:7pt;">{{ ataque.hash_payload }}</td>
+                <td>
+                    Hash de la carga útil entregada ({{ analisis.malware }}).
+                    {% if osint.hash %}
+                    {% if osint.hash.vt_no_encontrado %}
+                    <br/><span style="font-size:8.5pt; color:#8091a5;">VirusTotal: hash no indexado (IoC de simulación).</span>
+                    {% elif osint.hash.vt_malicioso is defined %}
+                    <br/><span style="font-size:8.5pt;"><strong>VirusTotal:</strong> {{ osint.hash.vt_malicioso }}/{{ osint.hash.vt_total }} motores
+                        {% if osint.hash.vt_categoria %} &nbsp;Categoría: <em>{{ osint.hash.vt_categoria }}</em>{% endif %}
+                    </span>
+                    {% endif %}
+                    {% if osint.hash.otx_pulsos is defined and osint.hash.otx_pulsos > 0 %}
+                    <br/><span style="font-size:8.5pt;"><strong>OTX:</strong> {{ osint.hash.otx_pulsos }} pulsos asociados a este hash</span>
+                    {% endif %}
+                    {% endif %}
+                </td>
+            </tr>
+
+            {# Hashes adicionales del lote → Anexo C (sin enriquecimiento OSINT = sin valor analítico aquí) #}
+
+            <tr class="even">
+                <td class="key" style="width:18%;">User-Agent<br/><span style="background:#1d4ed8;color:#fff;font-size:6.5pt;padding:1px 5px;">Delivery</span></td>
+                <td class="mono" style="word-break:break-all; font-size:7.5pt;">{{ ataque.user_agent }}</td>
+                <td>Cadena User-Agent del agente malicioso detectada en peticiones web.</td>
+            </tr>
+
+            {% if ataque.passive_dns %}
+            <tr>
+                <td class="key" style="width:18%;">Passive DNS<br/><span style="background:#d97706;color:#fff;font-size:6.5pt;padding:1px 5px;">C2</span></td>
+                <td class="mono" style="font-size:8pt;">{{ ataque.passive_dns | join(', ') }}</td>
+                <td>Resoluciones históricas DNS asociadas a la infraestructura del atacante.</td>
+            </tr>
+            {% endif %}
+
+            {% if ioc_ttl %}
+            <tr>
+                <td class="key" style="width:18%;">Vigencia IoCs<br/><span class="muted" style="font-size:7.5pt;">TTL IoC</span></td>
+                <td style="font-size:8.5pt;">
+                    <strong>Desde:</strong> {{ ioc_ttl.valid_from }}<br/>
+                    <strong>Hasta:</strong> {{ ioc_ttl.valid_until }}
+                </td>
+                <td style="font-size:8.5pt; color:#555f6a;">
+                    {{ ioc_ttl.dias_vigencia }} días de vigencia para grupos de ransomware activos.
+                    Actuar sobre estos IoCs antes de la fecha de expiración.
+                    Los IoCs expirados no deben distribuirse como inteligencia operacional activa (FIRST TLP v2.0).
+                </td>
+            </tr>
+            {% endif %}
+        </table>
+
+        <p style="font-size:7.5pt; color:#9aa3ac; margin-top:6px;">
+            Fuentes de enriquecimiento OSINT: ip-api.com (geolocalización) &nbsp;|&nbsp;
+            AbuseIPDB (reputación IP) &nbsp;|&nbsp; AlienVault OTX (pulsos de amenaza) &nbsp;|&nbsp;
+            VirusTotal v3 (detección AV). Los IoCs marcados como simulados corresponden a escenarios
+            del pool de entrenamiento y su enriquecimiento tiene carácter orientativo.
+        </p>
+        <p style="font-size:8.5pt; color:#475569; margin-top:8px;">
+            El inventario completo de todos los indicadores de compromiso de esta campaña, incluyendo IoCs adicionales del lote, se encuentra en el
+            <strong>Anexo C — Inventario de IoCs</strong>, junto con el fichero CSV exportable para ingesta en plataformas MISP/OpenCTI.
+        </p>
+    </div>
+    <!-- ═══════════════ 5b. CVEs EXPLOTADOS ═══════════════ -->
+    {% if cves %}
+    <div class="seccion">
+        <div class="h2" id="sec6-1">6.1&nbsp;&nbsp;Vulnerabilidades Explotadas (CVEs)</div>
+        <p class="lead">
+            CVEs documentados en el arsenal de <strong>{{ analisis.grupo | grupo_display }}</strong> con su puntuación CVSS v3.1.
+            Los CVEs con CVSS &ge; 9.0 deben tratarse como <em>parcheo de emergencia</em>;
+            los de CVSS &ge; 7.0, como parcheo prioritario en el próximo ciclo de mantenimiento.
+        </p>
+        <table class="data">
+            <tr>
+                <th style="width:16%;">CVE</th>
+                <th style="width:8%; text-align:center;">CVSS</th>
+                <th style="width:13%;">Severidad</th>
+                <th style="width:24%;">Producto afectado</th>
+                <th>Descripción y contexto de explotación</th>
+            </tr>
+            {% for cve in cves %}
+            <tr {% if loop.index is even %}class="even"{% endif %}>
+                <td class="mono" style="width:16%; font-size:8pt;">{{ cve.cve_id }}</td>
+                <td style="width:8%; text-align:center; font-weight:bold; font-size:11pt;
+                    {% if cve.cvss and cve.cvss >= 9.0 %}color:#b32d2d;
+                    {% elif cve.cvss and cve.cvss >= 7.0 %}color:#d97706;
+                    {% elif cve.cvss %}color:#2e7d32;
+                    {% else %}color:#555f6a;{% endif %}">
+                    {% if cve.cvss %}{{ cve.cvss }}{% else %}N/D{% endif %}
+                </td>
+                <td style="width:13%; font-weight:bold; font-size:9pt;">{{ cve.severidad }}</td>
+                <td style="width:24%; font-size:8.5pt;">{{ cve.producto }}</td>
+                <td style="font-size:8.5pt;">
+                    {{ cve.descripcion }}
+                    {% if arsenal_narrativa and arsenal_narrativa.cve_usos and arsenal_narrativa.cve_usos.get(cve.cve_id) %}
+                    <br/><span style="color:#b32d2d; font-size:8pt;"><strong>Uso documentado:</strong> {{ arsenal_narrativa.cve_usos[cve.cve_id] }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        <p style="font-size:7.5pt; color:#9aa3ac; margin-top:6px;">
+            Fuente CVSS: NVD — NIST National Vulnerability Database (nvd.nist.gov). &nbsp;|&nbsp;
+            Verificar estado de parche activo en CISA Known Exploited Vulnerabilities Catalog.
+        </p>
+    </div>
+    {% endif %}
+
+    <!-- ═══════════════ 6. OPERACIÓN ═══════════════ -->
+    <div class="seccion">
+        <div class="h2" id="sec7">7.&nbsp;&nbsp;Detalles de la Operación y Cadena de Evidencias</div>
+        <p class="lead">Evidencias técnicas del incidente. Los IoCs completos (IP, dominio, hash, User-Agent) se documentan en §6; la victimología en §4.</p>
+        <table class="data">
+            <tr><th style="width:30%;">Parámetro</th><th>Detalle Técnico</th></tr>
+            <tr><td class="key">Timestamp del evento</td><td>{{ ataque.timestamp }}</td></tr>
+            <tr class="even"><td class="key">Método HTTP / Código respuesta</td><td>{{ ataque.metodo_http }} &nbsp;&mdash;&nbsp; <strong>{{ ataque.codigo_http }}</strong></td></tr>
+            <tr><td class="key">Ruta y Payload</td><td class="mono" style="word-break:break-all;">{{ ataque.ruta_y_payload }}</td></tr>
+            <tr class="even"><td class="key">Tácticas MITRE secundarias</td><td>{{ ataque.tacticas_secundarias | join(' &nbsp;·&nbsp; ') | mitre }}</td></tr>
+            {% if ataque.passive_dns %}<tr><td class="key">Passive DNS (resoluciones)</td><td class="mono" style="font-size:8pt;">{{ ataque.passive_dns | join(' &nbsp;·&nbsp; ') }}</td></tr>{% endif %}
+        </table>
+
+        <div class="h3" style="margin-top:16px;">Reasoning de Atribución — Scoring Diamond Model</div>
+        <p style="font-size:8.5pt; color:#455060; margin:0 0 6px 0;">
+            Desglose de puntuación por eje del Modelo del Diamante que justifica la atribución a
+            <strong>{{ analisis.grupo | grupo_display }}</strong> con confianza <strong>{{ analisis.confianza }}</strong>.
+        </p>
+        <table class="data" style="font-size:8.5pt;">
+            <tr>
+                <th style="width:22%;">Eje Diamond Model</th>
+                <th style="width:14%; text-align:center;">Puntuación</th>
+                <th style="width:10%; text-align:center;">Cobertura</th>
+                <th>Evidencia detectada</th>
+            </tr>
+            <tr>
+                <td class="key">TTP / MITRE ATT&amp;CK</td>
+                <td style="text-align:center; font-weight:bold; color:{% if analisis.scores_eje.ttp.pts > 0 %}#0d6efd{% else %}#9aa3ac{% endif %};">
+                    {{ analisis.scores_eje.ttp.pts }} / {{ analisis.scores_eje.ttp.max }}
+                </td>
+                <td style="text-align:center;">{{ analisis.scores_eje.ttp.pct }}%</td>
+                <td>
+                    {% if analisis.scores_eje.ttp.pts > 0 %}
+                    Coincidencia en ruta/payload e ID táctico con el perfil documentado del actor
+                    ({{ analisis.tecnicas | length }} técnicas — detalle completo en §4 Kill Chain).
+                    {% else %}<span style="color:#9aa3ac;">Sin coincidencia TTP</span>{% endif %}
+                </td>
+            </tr>
+            <tr class="even">
+                <td class="key">Malware / Herramientas</td>
+                <td style="text-align:center; font-weight:bold; color:{% if analisis.scores_eje.malware.pts > 0 %}#0d6efd{% else %}#9aa3ac{% endif %};">
+                    {{ analisis.scores_eje.malware.pts }} / {{ analisis.scores_eje.malware.max }}
+                </td>
+                <td style="text-align:center;">{{ analisis.scores_eje.malware.pct }}%</td>
+                <td>
+                    {% if analisis.scores_eje.malware.pts >= 15 %}
+                    Hash de payload coincide con firma conocida: <span class="mono" style="font-size:8pt;">{{ ataque.hash_payload }}</span>
+                    {% elif analisis.scores_eje.malware.pts >= 10 %}
+                    User-Agent coincide con herramienta documentada del actor: <span class="mono" style="font-size:8pt;">{{ ataque.user_agent[:60] }}…</span>
+                    {% elif analisis.scores_eje.malware.pts > 0 %}
+                    Coincidencia parcial en artefactos de malware (User-Agent / hash).
+                    {% else %}<span style="color:#9aa3ac;">Sin artefactos de malware identificados</span>{% endif %}
+                </td>
+            </tr>
+            <tr>
+                <td class="key">Infraestructura</td>
+                <td style="text-align:center; font-weight:bold; color:{% if analisis.scores_eje.infra.pts > 0 %}#0d6efd{% else %}#9aa3ac{% endif %};">
+                    {{ analisis.scores_eje.infra.pts }} / {{ analisis.scores_eje.infra.max }}
+                </td>
+                <td style="text-align:center;">{{ analisis.scores_eje.infra.pct }}%</td>
+                <td>
+                    {% if analisis.scores_eje.infra.pts > 0 %}
+                    IP de origen <strong>{{ ataque.ip_origen }}</strong> y/o dominio <strong>{{ ataque.dominio }}</strong>
+                    vinculados a infraestructura C2 documentada del actor.
+                    {% else %}<span style="color:#9aa3ac;">IP/Dominio no vinculados a infraestructura conocida</span>{% endif %}
+                </td>
+            </tr>
+            <tr class="even">
+                <td class="key">Victimología</td>
+                <td style="text-align:center; font-weight:bold; color:{% if analisis.scores_eje.victimologia.pts > 0 %}#0d6efd{% else %}#9aa3ac{% endif %};">
+                    {{ analisis.scores_eje.victimologia.pts }} / {{ analisis.scores_eje.victimologia.max }}
+                </td>
+                <td style="text-align:center;">{{ analisis.scores_eje.victimologia.pct }}%</td>
+                <td>
+                    {% if analisis.scores_eje.victimologia.pts >= 15 %}
+                    Sector (<strong>{{ ataque.sector_victima }}</strong>) y país (<strong>{{ ataque.pais_victima }}</strong>) coinciden con el targeting histórico del actor.
+                    {% elif analisis.scores_eje.victimologia.pts > 0 %}
+                    Coincidencia parcial en victimología: sector <strong>{{ ataque.sector_victima }}</strong> o país <strong>{{ ataque.pais_victima }}</strong>.
+                    {% else %}<span style="color:#9aa3ac;">Victimología no coincide con perfil histórico</span>{% endif %}
+                </td>
+            </tr>
+        </table>
+    </div>
+    <!-- ═══════════════ 7. MITIGACIONES ═══════════════ -->
+    <div class="seccion">
+        <div class="h2" id="sec8">8.&nbsp;&nbsp;Recomendaciones de Mitigación</div>
+        <p class="lead">
+            Contramedidas técnicas específicas para cada técnica MITRE ATT&amp;CK detectada en este incidente,
+            generadas en base al perfil de <strong>{{ analisis.grupo | grupo_display }}</strong>.
+        </p>
+
+        <div class="box" style="margin-bottom:12px;">
+            <p style="margin:0; font-size:9pt;">
+                <strong>Acción inmediata:</strong>
+                Bloquear la IP <strong>{{ ataque.ip_origen }}</strong> y el dominio
+                <strong>{{ ataque.dominio }}</strong> en firewalls perimetrales y proxies.
+                Añadir el hash <span class="mono">{{ ataque.hash_payload }}</span>
+                a las listas de bloqueo del EDR.
+            </p>
+        </div>
+
+        {% if mitigaciones_llm %}
+        <table class="data" style="font-size:8.5pt;">
+            <tr>
+                <th style="width:8%; text-align:center;">TTP</th>
+                <th style="width:22%;">Técnica</th>
+                <th>Contramedida recomendada</th>
+                <th style="width:10%; text-align:center;">Prioridad</th>
+            </tr>
+            {% for m in mitigaciones_llm %}
+            <tr {% if loop.index is even %}class="even"{% endif %}>
+                <td style="text-align:center; font-family:Consolas,monospace; font-size:8pt;">{{ m.tid | mitre }}</td>
+                <td style="font-size:8pt; color:#455060;">{{ m.tecnica }}</td>
+                <td>{{ m.mitigacion }}</td>
+                <td style="text-align:center;">
+                    {% if m.prioridad == 'CRÍTICA' %}
+                    <span style="background:#c0392b; color:#fff; font-size:7pt; font-weight:bold; padding:2px 6px; font-family:Consolas,monospace;">CRÍTICA</span>
+                    {% elif m.prioridad == 'ALTA' %}
+                    <span style="background:#d97706; color:#fff; font-size:7pt; font-weight:bold; padding:2px 6px; font-family:Consolas,monospace;">ALTA</span>
+                    {% else %}
+                    <span style="background:#1e3a54; color:#fff; font-size:7pt; font-weight:bold; padding:2px 6px; font-family:Consolas,monospace;">MEDIA</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        {% for mit in intel.mitigations %}
+        <div class="mit">{{ mit }}</div>
+        {% endfor %}
+        {% endif %}
+    </div>
+    <!-- ═══════════════ 7b. PLAN DE REMEDIACIÓN ═══════════════ -->
+    {% if plan_remediacion %}
+    <div class="seccion">
+        <div class="h2" id="sec8-1">8.1&nbsp;&nbsp;Plan de Remediación — Horizonte Temporal</div>
+        <p class="lead">
+            Acciones organizadas por horizonte temporal. La fase de <strong>Contención (0–24 h)</strong>
+            es prioritaria y debe ejecutarse antes de continuar con el análisis forense o el parcheo.
+        </p>
+        {% for fase in plan_remediacion %}
+        <div style="margin-bottom:10px;">
+            <table class="data" style="margin-bottom:0;">
+                <tr>
+                    <th colspan="3">
+                        {{ fase.horizonte }}&nbsp;&mdash;&nbsp;{{ fase.etiqueta }}
+                        <span style="float:right; font-weight:normal; font-size:8pt; color:#aeb6bf;">
+                            Responsable: {{ fase.responsable }}
+                        </span>
+                    </th>
+                </tr>
+                {% for accion in fase.acciones %}
+                <tr {% if loop.index is even %}class="even"{% endif %}>
+                    <td style="width:4%; text-align:center; font-weight:bold; color:#555f6a; font-size:9pt;">{{ loop.index }}</td>
+                    <td style="font-size:9pt;">{{ accion }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- ═══════════════ 7c. IMPLICACIONES REGULATORIAS ═══════════════ -->
+    {% if regulatorio %}
+    <div class="seccion">
+        <div class="h2" id="sec8-2">8.2&nbsp;&nbsp;Implicaciones Legales y Regulatorias</div>
+        <p class="lead">
+            Obligaciones de notificación aplicables al sector <strong>{{ ataque.sector_victima }}</strong>
+            bajo la normativa europea vigente. Los plazos comienzan en el momento de <em>awareness</em>
+            (conocimiento del incidente), no desde su resolución.
+        </p>
+        <table class="data">
+            <tr>
+                <td class="key" style="width:30%;">Normativa aplicable</td>
+                <td>
+                    {% for n in regulatorio.normas %}
+                    {{ n }}{% if not loop.last %}&nbsp;&nbsp;&middot;&nbsp;&nbsp;{% endif %}
+                    {% endfor %}
+                </td>
+            </tr>
+            <tr class="even">
+                <td class="key" style="width:30%;">Plazos de notificación</td>
+                <td><strong>{{ regulatorio.plazo_notificacion }}</strong></td>
+            </tr>
+            <tr>
+                <td class="key" style="width:30%;">Autoridad competente</td>
+                <td>{{ regulatorio.autoridad }}</td>
+            </tr>
+            <tr class="even">
+                <td class="key" style="width:30%;">Nota importante</td>
+                <td style="font-size:9pt;">{{ regulatorio.nota }}</td>
+            </tr>
+        </table>
+        <div class="box" style="margin-top:10px; border-left:3px solid #d97706;">
+            <p style="margin:0; font-size:8.5pt; color:#555f6a;">
+                <strong>Aviso:</strong> Esta evaluación regulatoria es orientativa y se basa en el sector objetivo declarado.
+                La aplicabilidad concreta depende del tamaño de la organización, su catalogación como operador de servicios
+                esenciales y la naturaleza de los datos personales potencialmente afectados.
+                Consultar con el DPO y el equipo legal antes de realizar notificaciones oficiales.
+            </p>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- ═══════════════ 9. REGLAS DE DETECCIÓN ═══════════════ -->
+    {% if sigma_rule or yara_rule %}
+    <div class="seccion">
+        <div class="h2" id="sec9">9.&nbsp;&nbsp;Reglas de Detección</div>
+        <p style="font-size:9.5pt; margin:0 0 10px 0;">
+            Reglas generadas automáticamente a partir de los IoCs y TTPs documentados en §5 y §6.
+            Importar en el SIEM (Sigma) y en el EDR/AV (YARA) para detección inmediata.
+            <strong>Revisar antes de producción</strong> — las reglas se basan en IoCs de este incidente concreto;
+            ajustar umbrales y excepciones según el entorno operativo.
+        </p>
+
+        {% if sigma_rule %}
+        <div class="h3">Sigma — Regla SIEM (Sigma v1.0)</div>
+        <p style="font-size:8.5pt; color:#555f6a; margin:0 0 4px 0;">
+            Compatible con Splunk, Microsoft Sentinel, Elastic SIEM, QRadar y otros SIEM mediante sigmac/pySigma.
+            Fichero exportado: <strong>sigma_rule.yml</strong>
+        </p>
+        <div style="background:#0d1b2e; color:#c9d1d9; font-family:Consolas,monospace;
+                    padding:10px 12px; border-left:3px solid #1e3a54; margin-bottom:10px;
+                    white-space:pre-wrap; overflow-wrap:break-word; word-break:break-all; font-size:7.5pt;">{{ sigma_rule }}</div>
+        {% endif %}
+
+        {% if yara_rule %}
+        <div style="break-before: page; page-break-before: always;"></div>
+        <div class="h3">YARA — Regla EDR/AV</div>
+        <p style="font-size:8.5pt; color:#555f6a; margin:0 0 4px 0;">
+            Compatible con YARA 4.x, ClamAV, Kaspersky, CrowdStrike Falcon y la mayoría de EDRs modernos.
+            Fichero exportado: <strong>yara_rule.yar</strong>
+        </p>
+        <div style="background:#0d1b2e; color:#c9d1d9; font-family:Consolas,monospace;
+                    padding:10px 12px; border-left:3px solid #1e3a54;
+                    white-space:pre-wrap; overflow-wrap:break-word; word-break:break-all; font-size:7.5pt;">{{ yara_rule }}</div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- ═══════════════ 10. VALORACIÓN DEL ANALISTA ═══════════════ -->
+    {% if valoracion_analista %}
+    <div class="seccion">
+        <div class="h2" id="sec10">10.&nbsp;&nbsp;Valoración del Analista</div>
+
+        <!-- ── Estado de campaña + outlook (franja de severidad) ── -->
+        <table style="width:100%; border-collapse:collapse;">
+            <tr>
+                <td colspan="3" style="background:#0d1b2a; padding:4px 12px;">
+                    <span style="font-size:6.5pt; color:#8091a5; font-family:Consolas,monospace; text-transform:uppercase; letter-spacing:1pt;">
+                        Narrativa generada por IA (Gemini 2.5 Flash) &middot; Basada en los datos verificados de &sect;3&ndash;8 &middot; Revisión humana recomendada
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td style="width:4px; background:{{ sev_col }}; padding:0; font-size:1pt;">&nbsp;</td>
+                <td style="width:160px; background:{{ sev_col }}; padding:10px 12px; color:#ffffff; vertical-align:top; white-space:nowrap;">
+                    <div style="font-size:6.5pt; font-family:Consolas,monospace; text-transform:uppercase; letter-spacing:1pt; opacity:0.85;">Sev. {{ sev_lbl }} &middot; Estado</div>
+                    <div style="font-size:10.5pt; font-weight:bold; font-family:Consolas,monospace; margin-top:3px; line-height:1.25; white-space:normal;">{{ valoracion_analista.estado_campana }}</div>
+                </td>
+                <td style="background:{{ sev_col }}; padding:10px 12px; color:#ffffff; font-size:8.5pt; line-height:1.5;">
+                    {{ valoracion_analista.justificacion_campana }}
+                    {% if valoracion_analista.outlook_evolucion %}
+                    <br><span style="opacity:0.85;">&rarr;&nbsp;{{ valoracion_analista.outlook_evolucion }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+        </table>
+
+        <!-- ── Decisiones críticas de liderazgo ── -->
+        {% if valoracion_analista.acciones_criticas_liderazgo %}
+        <p class="lead" style="margin-top:12px;">
+            Decisiones que requieren autoridad ejecutiva en las próximas 72&nbsp;horas — no tareas técnicas de SOC,
+            ya detalladas por TTP y horizonte temporal en la Sección 8.
+        </p>
+        <table class="data" style="margin-bottom:0;">
+            <tr><th colspan="2">DECISIONES DE LIDERAZGO &mdash; PRÓXIMAS 72H</th></tr>
+            {% for accion in valoracion_analista.acciones_criticas_liderazgo %}
+            <tr {% if loop.index is even %}class="even"{% endif %}>
+                <td style="width:4%; text-align:center; font-weight:bold; color:#555f6a; font-size:9pt;">{{ loop.index }}</td>
+                <td style="font-size:9pt;">{{ accion }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% endif %}
+
+        <!-- ── Recomendación de escalado ── -->
+        {% if valoracion_analista.recomendacion_escalado %}
+        <div class="box" style="margin-top:10px;">
+            <p style="margin:0; font-size:9pt;">
+                <strong>Escalado recomendado:</strong> {{ valoracion_analista.recomendacion_escalado }}
+            </p>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- ═══════════════ ANEXO A — EVALUACIÓN DE INTELIGENCIA ═══════════════ -->
+    <div class="seccion">
+        <div class="h2" id="secA">Anexo A.&nbsp;&nbsp;Leyenda de Estándares CTI — Evaluación de Inteligencia</div>
+        <p class="lead">
+            Esta sección explica los marcos y estándares de inteligencia empleados en el informe,
+            para su correcta interpretación sin conocimiento previo.
+        </p>
+
+        <div class="h3">Código Admiralty (NATO STANAG 2511)</div>
+        <p style="font-size:9.5pt; margin:0 0 8px 0;">
+            Sistema de la comunidad de inteligencia que evalúa cada dato en <strong>dos ejes independientes</strong>.
+            El código combina una letra y un número (p. ej. <strong>{{ admiralty.codigo }}</strong>):
+            la letra califica la <em>fuente</em> y el número la <em>credibilidad de la información</em>.
+        </p>
+        <table class="data compact" style="font-size:9pt;">
+            <tr><th style="width:50%;">Fiabilidad de la fuente (A&ndash;F)</th><th>Credibilidad de la información (1&ndash;6)</th></tr>
+            <tr><td><strong>A</strong> — Completamente fiable</td><td><strong>1</strong> — Confirmada por otras fuentes</td></tr>
+            <tr><td><strong>B</strong> — Habitualmente fiable</td><td><strong>2</strong> — Probablemente verdadera</td></tr>
+            <tr><td><strong>C</strong> — Bastante fiable</td><td><strong>3</strong> — Posiblemente verdadera</td></tr>
+            <tr><td><strong>D</strong> — No habitualmente fiable</td><td><strong>4</strong> — Dudosa</td></tr>
+            <tr><td><strong>E</strong> — No fiable</td><td><strong>5</strong> — Improbable</td></tr>
+            <tr><td><strong>F</strong> — Fiabilidad no evaluable</td><td><strong>6</strong> — Veracidad no evaluable</td></tr>
+        </table>
+
+        <div class="h3">TLP v2.0 — Traffic Light Protocol (FIRST.org)</div>
+        <p style="font-size:9.5pt; margin:0 0 8px 0;">
+            Estándar que indica <strong>hasta dónde puede difundirse</strong> la información del informe,
+            mediante un código de colores (de mayor a menor restricción).
+        </p>
+        <table class="data compact" style="font-size:9pt;">
+            <tr><th style="width:22%;">Nivel</th><th>Significado de distribución</th></tr>
+            <tr><td><strong>TLP:RED</strong></td><td>Información muy sensible. Solo para los destinatarios nombrados; no debe reenviarse a nadie más.</td></tr>
+            <tr><td><strong>TLP:AMBER</strong></td><td>Compartir solo dentro de la organización y con clientes que necesiten conocerla. <em>(AMBER+STRICT: solo la propia organización).</em></td></tr>
+            <tr><td><strong>TLP:GREEN</strong></td><td>Compartir dentro de la comunidad o sector de confianza; no publicar en canales abiertos.</td></tr>
+            <tr><td><strong>TLP:CLEAR</strong></td><td>Sin límite de divulgación; puede difundirse públicamente. <em>(Antiguamente TLP:WHITE).</em></td></tr>
+        </table>
+    </div>
+    <!-- ═══════════════ ANEXO B — MARCOS DE ANÁLISIS ═══════════════ -->
+    <div class="seccion">
+        <div class="h2" id="secB">Anexo B.&nbsp;&nbsp;Leyenda de Estándares CTI — Marcos de Análisis</div>
+
+        <div class="h3">Modelo del Diamante (Diamond Model of Intrusion Analysis)</div>
+        <p style="font-size:9.5pt; margin:0 0 8px 0;">
+            Estructura todo incidente en <strong>cuatro vértices interconectados</strong>. Relacionar dos
+            cualesquiera ayuda a descubrir los otros y a comprender la intrusión de forma completa.
+        </p>
+        <table class="data compact" style="font-size:9pt;">
+            <tr><th style="width:26%;">Vértice</th><th>Qué representa</th></tr>
+            <tr><td class="key" style="width:26%;">Adversario</td><td>Quién ejecuta el ataque: actor o grupo responsable y su intención.</td></tr>
+            <tr><td class="key" style="width:26%;">Víctima</td><td>Objetivo del ataque: organización, sector, país o sistemas afectados.</td></tr>
+            <tr><td class="key" style="width:26%;">Infraestructura</td><td>Recursos técnicos usados: IPs, dominios C2, servidores, registros DNS.</td></tr>
+            <tr><td class="key" style="width:26%;">Capacidad</td><td>Herramientas y técnicas: malware, exploits, TTPs (MITRE ATT&amp;CK).</td></tr>
+        </table>
+
+        <div class="h3">Cyber Kill Chain (Lockheed Martin)</div>
+        <p style="font-size:9.5pt; margin:0 0 8px 0;">
+            Describe el ciclo de un ataque dirigido en <strong>7 fases secuenciales</strong>. Identificar en qué
+            fases hay actividad permite medir el avance del adversario y dónde cortar la cadena.
+        </p>
+        <table class="data compact" style="font-size:9pt;">
+            <tr><th style="width:30%;">Fase</th><th>Descripción</th></tr>
+            <tr><td class="key" style="width:30%;">1. Reconnaissance</td><td>Reconocimiento: recolección de información sobre el objetivo.</td></tr>
+            <tr><td class="key" style="width:30%;">2. Weaponization</td><td>Preparación del artefacto malicioso (p. ej. documento con exploit).</td></tr>
+            <tr><td class="key" style="width:30%;">3. Delivery</td><td>Entrega del artefacto a la víctima (phishing, web, USB).</td></tr>
+            <tr><td class="key" style="width:30%;">4. Exploitation</td><td>Explotación de una vulnerabilidad para ejecutar código.</td></tr>
+            <tr><td class="key" style="width:30%;">5. Installation</td><td>Instalación de malware y mecanismos de persistencia.</td></tr>
+            <tr><td class="key" style="width:30%;">6. Command &amp; Control (C2)</td><td>Establecimiento del canal de control remoto con el atacante.</td></tr>
+            <tr><td class="key" style="width:30%;">7. Actions on Objectives</td><td>Acciones finales: cifrado, exfiltración o destrucción de datos.</td></tr>
+        </table>
+
+        <div class="h3">PIR — Priority Intelligence Requirement</div>
+        <p style="font-size:9.5pt; margin:0;">
+            <strong>Pregunta de inteligencia prioritaria</strong> que define qué necesita saber el responsable de la
+            decisión (p. ej. el CISO). Enfoca la recolección y el análisis hacia una respuesta accionable; en este
+            informe, el PIR del §1 orienta toda la investigación del incidente.
+        </p>
+    </div>
+
+    <!-- ═══════════════ ANEXO C — CAMPAÑA DE IoCs ═══════════════ -->
+    {% if ioc_export %}
+    <div class="seccion">
+        <div class="h2" id="secC">Anexo C.&nbsp;&nbsp;Inventario de Indicadores de Compromiso (IoC)</div>
+        <p style="font-size:9.5pt; margin:0 0 10px 0;">
+            Relación completa de indicadores técnicos observados en el incidente, organizados por tipo.
+            Exportados en formato CSV estándar CTI para ingesta en plataformas de inteligencia (MISP, OpenCTI, TheHive).
+        </p>
+
+        <!-- Resumen de conteo -->
+        <table class="data compact" style="font-size:9pt; margin-bottom:12px;">
+            <thead>
+                <tr>
+                    <th style="width:28%;">Tipo de IoC</th>
+                    <th style="width:18%; text-align:right;">Cantidad</th>
+                    <th>Uso en el incidente</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tipo, cnt in ioc_export.por_tipo.items() %}
+                <tr>
+                    <td class="key">{{ tipo }}</td>
+                    <td style="text-align:right; font-family:Consolas,'Courier New',monospace; font-weight:bold;">{{ cnt }}</td>
+                    <td style="color:#455060;">
+                        {% if tipo == "IP" %}Dirección de Comando &amp; Control / origen del ataque
+                        {% elif tipo == "Dominio" or tipo == "Dominio-PDNS" %}Dominio C2 o exfiltración de datos
+                        {% elif "Hash" in tipo %}Artefacto malicioso — {{ tipo }}
+                        {% elif tipo == "User-Agent" %}Cadena de identificación de herramienta/beacon
+                        {% else %}Indicador técnico
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+                <tr style="border-top:2px solid #0d1b2a; font-weight:bold;">
+                    <td>TOTAL</td>
+                    <td style="text-align:right; font-family:Consolas,'Courier New',monospace;">{{ ioc_export.total }}</td>
+                    <td style="color:#8091a5; font-size:8.5pt;">TLP:{{ ioc_export.tlp }} &nbsp;|&nbsp; Actor: {{ ioc_export.actor }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Muestras por tipo -->
+        {% for tipo, valores in ioc_export.muestras.items() %}
+        {% if valores %}
+        <div class="h3">{{ tipo }}{% if ioc_export.por_tipo[tipo] > valores|length %} (muestra — {{ valores|length }} de {{ ioc_export.por_tipo[tipo] }}){% endif %}</div>
+        <table class="data compact" style="font-size:8.5pt; margin-bottom:10px;">
+            <tbody>
+                {% for v in valores %}
+                <tr>
+                    <td style="font-family:Consolas,'Courier New',monospace; word-break:break-all; color:#0d1b2a;">{{ v }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+        {% endfor %}
+
+        <!-- Referencia al CSV -->
+        <div style="margin-top:14px; padding:10px 14px; background:#f0f4f8; border-left:4px solid #0d1b2a; font-size:9pt;">
+            <strong>Exportación CSV completa:</strong>
+            <span style="font-family:Consolas,'Courier New',monospace; color:#c0392b;">{{ ioc_export.fichero }}</span>
+            &nbsp;&mdash;&nbsp;
+            {{ ioc_export.total }} indicadores &nbsp;|&nbsp;
+            Formato: RFC 4180 con cabecera CTI &nbsp;|&nbsp;
+            Encoding: UTF-8 BOM (compatible Excel / MISP import)
+        </div>
+        <p style="font-size:8.5pt; color:#8091a5; margin:6px 0 0 0;">
+            Para ingesta en MISP: <em>Events &rarr; Import &rarr; CSV Import</em> &nbsp;&mdash;&nbsp;
+            Para OpenCTI: usar el conector <em>ImportFileCSV</em>.
+            El fichero CSV incluye los campos:
+            tipo_ioc, valor, actor_amenaza, familia_malware, confianza_pct, nivel_confianza,
+            tlp_nivel, fase_kill_chain, ttps_mitre, fecha_informe, fuente, notas.
+        </p>
+        <p style="font-size:8.5pt; color:#455060; margin:8px 0 0 0; border-top:1px solid #d0d8e4; padding-top:6px;">
+            <strong>Equivalencia STIX 2.1:</strong> Cada fila de este CSV corresponde a un objeto
+            <code style="background:#f0f4f8; padding:1px 4px;">Indicator</code> de STIX 2.1.
+            Los hashes se modelan como <em>File SCO</em> con propiedad <code style="background:#f0f4f8; padding:1px 4px;">hashes</code>;
+            las IPs como <em>IPv4-Addr SCO</em>; los dominios como <em>Domain-Name SCO</em>.
+            El conjunto completo se puede agrupar mediante un objeto
+            <code style="background:#f0f4f8; padding:1px 4px;">Grouping</code>
+            (context: <em>"malware-analysis"</em>) referenciado desde el
+            <code style="background:#f0f4f8; padding:1px 4px;">Campaign SDO</code> del actor atribuido.
+            Ref: <em>STIX 2.1 — OASIS Standard, 10 Jun 2021</em>.
+        </p>
+    </div>
+    {% endif %}
+
+</body>
+</html>

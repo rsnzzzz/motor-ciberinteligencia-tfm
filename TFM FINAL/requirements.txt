@@ -1,0 +1,12 @@
+# Motor de Ciberinteligencia — TFM
+# Instalar con:  pip install -r requirements.txt
+
+Jinja2>=3.1.4          # Render de la plantilla HTML del informe
+Pillow>=10.0.0         # Render del gráfico del Modelo del Diamante (PNG)
+playwright>=1.40.0     # Conversión HTML → PDF (Chromium headless, CSS3)
+pymupdf>=1.24.0        # Post-procesado del PDF: enlace "volver al índice" en el pie de página
+requests>=2.31.0       # Llamadas a APIs OSINT y ransomware.live
+google-genai>=2.0.0    # Narrativa LLM, Sigma y YARA (Gemini 2.5 Flash)
+
+# Opcional — exportación STIX 2.1
+# stix2>=3.0.0
